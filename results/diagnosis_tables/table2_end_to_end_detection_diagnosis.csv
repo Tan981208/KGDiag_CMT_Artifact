@@ -1,0 +1,9 @@
+dataset,method,diagnosis_signal,event_recall,event_precision,mean_delay,diagnosis_hit@3,diagnosis_mrr,wrong_top3_rate
+SWaT-A12,anomaly_transformer,not exported,1.0,0.979591836734694,1497.0,,,
+SWaT-A12,dcdetector,not exported,1.0,0.9534883720930232,1497.0,,,
+SWaT-A12,kgdiag,KG-aware ranking,1.0,0.2699386503067484,0.0,0.2727272727272727,0.1809083964164178,0.7272727272727273
+SWaT-A12,lstm_vae,not exported,1.0,0.9090909090909092,1498.0,,,
+SWaT-A12,omnianomaly,not exported,1.0,0.9230769230769232,1498.0,,,
+SWaT-A12,timesnet,not exported,1.0,1.0,1497.0,,,
+SWaT-A12,tranad,not exported,1.0,1.0,1498.0,,,
+SWaT-A12,usad,not exported,1.0,0.875,6326.0,,,

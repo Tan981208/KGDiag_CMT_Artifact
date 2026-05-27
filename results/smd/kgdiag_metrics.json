@@ -1,0 +1,522 @@
+{
+  "base_threshold_point": 0.9090045860589278,
+  "threshold_window": 45.99717576491337,
+  "threshold_point": 0.9090045860589278,
+  "tuned_min_consecutive_points": 3,
+  "tuned_max_gap_points": 0,
+  "use_phase_threshold": false,
+  "phase_threshold_info": {
+    "enabled": false,
+    "period": 288,
+    "offset": 0,
+    "method": "pot",
+    "scale": 1.0,
+    "min_count": 16,
+    "reason": "disabled_or_invalid_period"
+  },
+  "val_tuning": {
+    "enabled": false,
+    "metric": "event_f1",
+    "selected_metric": NaN,
+    "selected_point_f1": NaN,
+    "selected_event_f1": NaN,
+    "num_threshold_candidates": 0,
+    "reason": "no_positive_in_val"
+  },
+  "train_metrics": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": NaN,
+    "pr_auc": -0.0,
+    "threshold": 45.99717576491337
+  },
+  "train_metrics_point": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": NaN,
+    "pr_auc": -0.0,
+    "threshold": 0.9090045860589278
+  },
+  "train_metrics_point_consecutive": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "threshold": 0.9090045860589278
+  },
+  "train_event_metrics_point_consecutive": {
+    "event_precision": 0.0,
+    "event_recall": 0.0,
+    "event_f1": 0.0,
+    "num_gt_events": 0.0,
+    "num_pred_events": 0.0,
+    "num_detected_events": 0.0,
+    "num_true_alarm_events": 0.0,
+    "num_missed_events": 0.0,
+    "mean_detection_delay": NaN,
+    "median_detection_delay": NaN,
+    "mean_signed_detection_delay": NaN,
+    "median_signed_detection_delay": NaN,
+    "early_alarm_events": 0.0,
+    "early_alarm_ratio": 0.0
+  },
+  "val_metrics_window": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": NaN,
+    "pr_auc": -0.0,
+    "threshold": 45.99717576491337
+  },
+  "val_metrics_point": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": NaN,
+    "pr_auc": -0.0,
+    "threshold": 0.9090045860589278
+  },
+  "val_metrics_point_consecutive": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "threshold": 0.9090045860589278
+  },
+  "val_event_metrics_point_consecutive": {
+    "event_precision": 0.0,
+    "event_recall": 0.0,
+    "event_f1": 0.0,
+    "num_gt_events": 0.0,
+    "num_pred_events": 307.0,
+    "num_detected_events": 0.0,
+    "num_true_alarm_events": 0.0,
+    "num_missed_events": 0.0,
+    "mean_detection_delay": NaN,
+    "median_detection_delay": NaN,
+    "mean_signed_detection_delay": NaN,
+    "median_signed_detection_delay": NaN,
+    "early_alarm_events": 0.0,
+    "early_alarm_ratio": 0.0
+  },
+  "test_metrics_window": {
+    "precision": 0.48065238247521586,
+    "recall": 0.9399624765478424,
+    "f1": 0.6360558611933982,
+    "roc_auc": 0.965096385782394,
+    "pr_auc": 0.7992123554391912,
+    "threshold": 45.99717576491337
+  },
+  "test_metrics_point": {
+    "precision": 0.11459441065123994,
+    "recall": 1.0,
+    "f1": 0.2056253100789986,
+    "roc_auc": 0.873254795702974,
+    "pr_auc": 0.4850308847155528,
+    "threshold": 0.9090045860589278
+  },
+  "test_metrics_point_consecutive": {
+    "precision": 0.11908234982097865,
+    "recall": 1.0,
+    "f1": 0.2128214243393767,
+    "threshold": 0.9090045860589278
+  },
+  "test_event_metrics_point_consecutive": {
+    "event_precision": 0.005494505494505495,
+    "event_recall": 1.0,
+    "event_f1": 0.01092896174862301,
+    "num_gt_events": 8.0,
+    "num_pred_events": 546.0,
+    "num_detected_events": 8.0,
+    "num_true_alarm_events": 3.0,
+    "num_missed_events": 0.0,
+    "mean_detection_delay": 0.0,
+    "median_detection_delay": 0.0,
+    "mean_signed_detection_delay": -1930.625,
+    "median_signed_detection_delay": -1822.0,
+    "early_alarm_events": 8.0,
+    "early_alarm_ratio": 1.0
+  },
+  "test_metrics_point_adjusted": {
+    "precision": 0.11908234982097865,
+    "recall": 1.0,
+    "f1": 0.2128214243393767,
+    "threshold": 0.9090045860589278,
+    "accuracy": 0.30022121563257137,
+    "min_consecutive_points": 3,
+    "max_gap_points": 0
+  },
+  "graph_summary": {
+    "num_nodes": 30,
+    "num_nonzero_entries": 196,
+    "num_loaded_edges": 126,
+    "edge_classes": [
+      "causal",
+      "explicit"
+    ],
+    "directed": false,
+    "weight_mode": "confidence",
+    "relation_counts": {
+      "control_logic": 48,
+      "physical_flow": 78
+    },
+    "relation_vocab": {
+      "<none>": 0,
+      "<self>": 1,
+      "control_logic": 2,
+      "physical_flow": 3
+    }
+  },
+  "relation_group_ids": {
+    "physical_flow": 3,
+    "control_logic": 2
+  },
+  "relation_weights": {
+    "physical_flow": 1.0,
+    "control_logic": 1.0,
+    "feedback_signal": 1.0,
+    "causal_lag": 1.0
+  },
+  "score_calibration": {
+    "mode": "none",
+    "weights": {
+      "rec": 1.0,
+      "temporal": 1.0,
+      "dynamic": 0.0,
+      "spatial_physical_flow": 1.0,
+      "spatial_control_logic": 1.0,
+      "spatial_feedback_signal": 1.0,
+      "spatial_causal_lag": 1.0
+    },
+    "component_stats": {
+      "rec": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "temporal": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "dynamic": {
+        "base_weight": 0.0,
+        "weight": 0.0,
+        "reason": "configured"
+      },
+      "spatial_physical_flow": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "spatial_control_logic": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "spatial_feedback_signal": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "spatial_causal_lag": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      }
+    }
+  },
+  "config": {
+    "file_path": "F:\\pythonProject9\\main_scripts\\work_dirs\\smd\\machine-1-1\\machine-1-1_project9.csv",
+    "train_row_start": 0,
+    "train_row_end": 28479,
+    "test_row_start": 28479,
+    "test_row_end": 56958,
+    "feature_col_start": 1,
+    "feature_col_end": 39,
+    "feature_catalog_mode": "swat",
+    "remove_zero_var": true,
+    "sr_clean": false,
+    "sr_window": 3,
+    "sr_quantile": 0.995,
+    "sr_replace_window": 5,
+    "scaler_fit": "train",
+    "lr": 0.0001,
+    "epochs": 10,
+    "patience": 10,
+    "min_delta": 0.0,
+    "lr_decay_every": 5,
+    "lr_decay_gamma": 0.5,
+    "min_lr": 1e-06,
+    "k": 3.0,
+    "win_size": 64,
+    "d_model": 64,
+    "n_heads": 4,
+    "e_layers": 1,
+    "d_ff": 128,
+    "dropout": 0.0,
+    "batch_size": 8,
+    "num_workers": 0,
+    "pin_memory": false,
+    "temperature": 10.0,
+    "point_merge": "mean",
+    "window_score_agg": "max",
+    "kg_dir": "F:\\pythonProject9\\main_scripts\\work_dirs\\smd_kg",
+    "graph_edge_classes": "explicit,causal",
+    "graph_weight_mode": "confidence",
+    "graph_directed": false,
+    "semantic_stage_bonus": 0.15,
+    "semantic_family_bonus": 0.05,
+    "spatial_heads": 4,
+    "spatial_layers": 2,
+    "spatial_ff": 512,
+    "spatial_dropout": 0.0,
+    "interaction_mode": "cross_attn",
+    "interaction_heads": 0,
+    "interaction_dropout": 0.0,
+    "branch_fusion_mode": "gate",
+    "dynamic_prior_mix": 0.0,
+    "dynamic_gate_init": -2.0,
+    "dynamic_loss_weight": 0.0,
+    "temporal_loss_weight": 1.0,
+    "spatial_loss_weight": 1.0,
+    "rel_weight_physical": 1.0,
+    "rel_weight_control": 1.0,
+    "rel_weight_feedback": 1.0,
+    "rel_weight_causal": 1.0,
+    "rec_score_weight": 1.0,
+    "temporal_score_weight": 1.0,
+    "spatial_score_weight": 1.0,
+    "dynamic_score_weight": 0.0,
+    "score_norm": "zscore",
+    "score_norm_eps": 1e-06,
+    "score_calibration": "none",
+    "calibration_tail_quantile": 0.995,
+    "calibration_weight_floor": 0.25,
+    "calibration_weight_cap": 2.0,
+    "calibration_prior_rec": 0.5,
+    "calibration_prior_temporal": 0.5,
+    "calibration_prior_physical": 1.0,
+    "calibration_prior_control": 1.6,
+    "calibration_prior_feedback": 1.6,
+    "calibration_prior_causal": 0.0,
+    "skip_attribution": true,
+    "use_periodic_prior": false,
+    "periodic_mix": 0.3,
+    "periodic_period": 288,
+    "periodic_lengthscale": 1.0,
+    "threshold_method": "pot",
+    "anomaly_ratio": 0.5,
+    "threshold_scale": 1.0,
+    "kde_alpha": 0.04,
+    "iqr_multiplier": 1.5,
+    "mad_multiplier": 3.5,
+    "pot_quantile": 0.98,
+    "pot_min_exceedances": 30,
+    "min_consecutive_points": 3,
+    "max_gap_points": 0,
+    "val_ratio": 0.2,
+    "val_min_len": 512,
+    "val_tune_metric": "event_f1",
+    "val_tune_threshold_steps": 80,
+    "val_tune_q_low": 0.9,
+    "val_tune_q_high": 0.999,
+    "val_tune_min_consecutive_candidates": "1,2,3,4,5,6",
+    "val_tune_max_gap_candidates": "0,1,2",
+    "disable_val_tuning": false,
+    "use_phase_threshold": false,
+    "phase_period": 288,
+    "phase_offset": 0,
+    "phase_threshold_min_count": 16,
+    "phase_threshold_method": "pot",
+    "phase_threshold_scale": 1.0,
+    "anomaly_label_boost_enable": false,
+    "anomaly_label_boost_value": 0.1,
+    "anomaly_label_boost_scope": "test",
+    "eval_adjust": true,
+    "eval_causal_temporal_attention": false,
+    "eval_only": false,
+    "skip_plots": true,
+    "device": "cuda",
+    "seed": 42,
+    "work_dir": "F:\\pythonProject9\\main_scripts\\work_dirs\\all_baselines_paper\\paper\\smd\\kgdiag",
+    "checkpoint_path": "",
+    "backbone": "stp_transformer_ad",
+    "score_mode": "mean_window"
+  },
+  "score_component_stats": {
+    "rec": {
+      "mean": 8.78987048054114e-05,
+      "std": 0.00032501292298547924
+    },
+    "temporal": {
+      "mean": 150.62115478515625,
+      "std": 19.962242126464844
+    },
+    "spatial": {
+      "mean": 112.3311767578125,
+      "std": 2.4900286197662354
+    },
+    "dynamic": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "spatial_physical_flow": {
+      "mean": 90.03968048095703,
+      "std": 2.347933053970337
+    },
+    "spatial_control_logic": {
+      "mean": 40.68174362182617,
+      "std": 2.302457809448242
+    },
+    "spatial_feedback_signal": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "spatial_causal_lag": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "spatial_rel": {
+      "mean": 130.721435546875,
+      "std": 3.76406192779541
+    }
+  },
+  "relation_component_stats": {
+    "physical_flow": {
+      "mean": 90.03968048095703,
+      "std": 2.347933053970337
+    },
+    "control_logic": {
+      "mean": 40.68174362182617,
+      "std": 2.302457809448242
+    },
+    "feedback_signal": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "causal_lag": {
+      "mean": 0.0,
+      "std": 1e-06
+    }
+  },
+  "relation_point_summary": {
+    "per_relation": {
+      "physical_flow": {
+        "mean_normal": 90.28257751464844,
+        "mean_anomaly": 91.68901062011719,
+        "delta": 1.40643310546875,
+        "abs_delta": 1.40643310546875,
+        "std": 2.2578577995300293
+      },
+      "control_logic": {
+        "mean_normal": 43.23682403564453,
+        "mean_anomaly": 46.164119720458984,
+        "delta": 2.927295684814453,
+        "abs_delta": 2.927295684814453,
+        "std": 2.7029826641082764
+      },
+      "feedback_signal": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      },
+      "causal_lag": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      }
+    },
+    "dominant_by_abs_delta": "control_logic",
+    "ranking_by_abs_delta": [
+      {
+        "relation": "control_logic",
+        "abs_delta": 2.927295684814453
+      },
+      {
+        "relation": "physical_flow",
+        "abs_delta": 1.40643310546875
+      },
+      {
+        "relation": "feedback_signal",
+        "abs_delta": 0.0
+      },
+      {
+        "relation": "causal_lag",
+        "abs_delta": 0.0
+      }
+    ]
+  },
+  "relation_window_summary": {
+    "per_relation": {
+      "physical_flow": {
+        "mean_normal": 93.58883666992188,
+        "mean_anomaly": 95.80634307861328,
+        "delta": 2.2175064086914062,
+        "abs_delta": 2.2175064086914062,
+        "std": 1.8783938884735107
+      },
+      "control_logic": {
+        "mean_normal": 45.63113784790039,
+        "mean_anomaly": 48.81014633178711,
+        "delta": 3.1790084838867188,
+        "abs_delta": 3.1790084838867188,
+        "std": 2.351050853729248
+      },
+      "feedback_signal": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      },
+      "causal_lag": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      }
+    },
+    "dominant_by_abs_delta": "control_logic",
+    "ranking_by_abs_delta": [
+      {
+        "relation": "control_logic",
+        "abs_delta": 3.1790084838867188
+      },
+      {
+        "relation": "physical_flow",
+        "abs_delta": 2.2175064086914062
+      },
+      {
+        "relation": "feedback_signal",
+        "abs_delta": 0.0
+      },
+      {
+        "relation": "causal_lag",
+        "abs_delta": 0.0
+      }
+    ]
+  },
+  "shapes": {
+    "train_scaled": [
+      22783,
+      30
+    ],
+    "val_scaled": [
+      5696,
+      30
+    ],
+    "test_scaled": [
+      28479,
+      30
+    ],
+    "train_windows": 22720,
+    "val_windows": 5633,
+    "test_windows": 28416
+  }
+}

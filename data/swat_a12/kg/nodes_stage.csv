@@ -1,0 +1,7 @@
+node_id,display_name,node_type,signal_family,stage_id,entity_class,is_observed,source,description
+stage::p1,P1,stage,stage,P1,stage,False,engineering_prior,SWaT process stage P1.
+stage::p2,P2,stage,stage,P2,stage,False,engineering_prior,SWaT process stage P2.
+stage::p3,P3,stage,stage,P3,stage,False,engineering_prior,SWaT process stage P3.
+stage::p4,P4,stage,stage,P4,stage,False,engineering_prior,SWaT process stage P4.
+stage::p5,P5,stage,stage,P5,stage,False,engineering_prior,SWaT process stage P5.
+stage::p6,P6,stage,stage,P6,stage,False,engineering_prior,SWaT process stage P6.

@@ -1,0 +1,528 @@
+{
+  "base_threshold_point": 0.9876170240260492,
+  "threshold_window": 35.62295982840486,
+  "threshold_point": -0.38531225302626815,
+  "tuned_min_consecutive_points": 1,
+  "tuned_max_gap_points": 2,
+  "use_phase_threshold": false,
+  "phase_threshold_info": {
+    "enabled": false,
+    "period": 288,
+    "offset": 0,
+    "method": "pot",
+    "scale": 1.0,
+    "min_count": 16,
+    "reason": "disabled_or_invalid_period"
+  },
+  "val_tuning": {
+    "enabled": true,
+    "metric": "event_f1",
+    "selected_metric": 0.7321041214745728,
+    "selected_point_f1": 0.3613293051359517,
+    "selected_event_f1": 0.7321041214745728,
+    "num_threshold_candidates": 87,
+    "reason": "scalar_threshold_tuned"
+  },
+  "train_metrics": {
+    "precision": 0.33560709413369716,
+    "recall": 0.004641684591871391,
+    "f1": 0.00915672516796635,
+    "roc_auc": 0.5009718868762991,
+    "pr_auc": 0.331355943365038,
+    "threshold": 35.62295982840486
+  },
+  "train_metrics_point": {
+    "precision": 0.02840063797563362,
+    "recall": 0.9241168774531182,
+    "f1": 0.055107666701341936,
+    "roc_auc": 0.5034174508870981,
+    "pr_auc": 0.02988464364883957,
+    "threshold": -0.38531225302626815
+  },
+  "train_metrics_point_consecutive": {
+    "precision": 0.028518011204663633,
+    "recall": 0.9579153946794592,
+    "f1": 0.05538709819768138,
+    "threshold": -0.38531225302626815
+  },
+  "train_event_metrics_point_consecutive": {
+    "event_precision": 0.3525641025641026,
+    "event_recall": 0.9798206278026906,
+    "event_f1": 0.5185432892490336,
+    "num_gt_events": 892.0,
+    "num_pred_events": 1404.0,
+    "num_detected_events": 874.0,
+    "num_true_alarm_events": 495.0,
+    "num_missed_events": 18.0,
+    "mean_detection_delay": 0.018306636155606407,
+    "median_detection_delay": 0.0,
+    "mean_signed_detection_delay": -175.17505720823797,
+    "median_signed_detection_delay": -116.0,
+    "early_alarm_events": 862.0,
+    "early_alarm_ratio": 0.9862700228832952
+  },
+  "val_metrics_window": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.7500571082949734,
+    "pr_auc": 0.6370730694602937,
+    "threshold": 35.62295982840486
+  },
+  "val_metrics_point": {
+    "precision": 0.2302936630602782,
+    "recall": 0.8922155688622755,
+    "f1": 0.36609336609336607,
+    "roc_auc": 0.8996957303061401,
+    "pr_auc": 0.538722744141642,
+    "threshold": -0.38531225302626815
+  },
+  "val_metrics_point_consecutive": {
+    "precision": 0.22634367903103708,
+    "recall": 0.8952095808383234,
+    "f1": 0.3613293051359517,
+    "threshold": -0.38531225302626815
+  },
+  "val_event_metrics_point_consecutive": {
+    "event_precision": 0.6136363636363636,
+    "event_recall": 0.907258064516129,
+    "event_f1": 0.7321041214745728,
+    "num_gt_events": 248.0,
+    "num_pred_events": 352.0,
+    "num_detected_events": 225.0,
+    "num_true_alarm_events": 216.0,
+    "num_missed_events": 23.0,
+    "mean_detection_delay": 0.0,
+    "median_detection_delay": 0.0,
+    "mean_signed_detection_delay": -1.1244444444444444,
+    "median_signed_detection_delay": -1.0,
+    "early_alarm_events": 144.0,
+    "early_alarm_ratio": 0.64
+  },
+  "test_metrics_window": {
+    "precision": 0.6577230851993814,
+    "recall": 0.1431540431759971,
+    "f1": 0.23513149670657243,
+    "roc_auc": 0.7609089889440849,
+    "pr_auc": 0.6038644960309996,
+    "threshold": 35.62295982840486
+  },
+  "test_metrics_point": {
+    "precision": 0.2933414227210678,
+    "recall": 0.9205140409328891,
+    "f1": 0.4449045318610536,
+    "roc_auc": 0.9316641343491389,
+    "pr_auc": 0.6218205604381815,
+    "threshold": -0.38531225302626815
+  },
+  "test_metrics_point_consecutive": {
+    "precision": 0.2926020792526744,
+    "recall": 0.9243217515468825,
+    "f1": 0.44449530785076674,
+    "threshold": -0.38531225302626815
+  },
+  "test_event_metrics_point_consecutive": {
+    "event_precision": 0.4540991654393716,
+    "event_recall": 0.8836565096952909,
+    "event_f1": 0.5999117642270616,
+    "num_gt_events": 1083.0,
+    "num_pred_events": 2037.0,
+    "num_detected_events": 957.0,
+    "num_true_alarm_events": 925.0,
+    "num_missed_events": 126.0,
+    "mean_detection_delay": 0.014629049111807733,
+    "median_detection_delay": 0.0,
+    "mean_signed_detection_delay": -2.9132706374085684,
+    "median_signed_detection_delay": -1.0,
+    "early_alarm_events": 630.0,
+    "early_alarm_ratio": 0.658307210031348
+  },
+  "test_metrics_point_adjusted": {
+    "precision": 0.29451540195341847,
+    "recall": 0.9328891004283675,
+    "f1": 0.4476930105070809,
+    "threshold": -0.38531225302626815,
+    "accuracy": 0.97582,
+    "min_consecutive_points": 1,
+    "max_gap_points": 2
+  },
+  "graph_summary": {
+    "num_nodes": 17,
+    "num_nonzero_entries": 103,
+    "num_loaded_edges": 123,
+    "edge_classes": [
+      "causal",
+      "explicit"
+    ],
+    "directed": false,
+    "weight_mode": "confidence",
+    "relation_counts": {
+      "physical_flow": 46,
+      "control_logic": 45,
+      "feedback_signal": 28,
+      "causal_lag": 4
+    },
+    "relation_vocab": {
+      "<none>": 0,
+      "<self>": 1,
+      "physical_flow": 2,
+      "control_logic": 3,
+      "feedback_signal": 4,
+      "causal_lag": 5
+    }
+  },
+  "relation_group_ids": {
+    "physical_flow": 2,
+    "control_logic": 3,
+    "feedback_signal": 4,
+    "causal_lag": 5
+  },
+  "relation_weights": {
+    "physical_flow": 1.0,
+    "control_logic": 1.0,
+    "feedback_signal": 1.0,
+    "causal_lag": 1.0
+  },
+  "score_calibration": {
+    "mode": "none",
+    "weights": {
+      "rec": 1.0,
+      "temporal": 1.0,
+      "dynamic": 0.0,
+      "spatial_physical_flow": 1.0,
+      "spatial_control_logic": 1.0,
+      "spatial_feedback_signal": 1.0,
+      "spatial_causal_lag": 1.0
+    },
+    "component_stats": {
+      "rec": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "temporal": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "dynamic": {
+        "base_weight": 0.0,
+        "weight": 0.0,
+        "reason": "configured"
+      },
+      "spatial_physical_flow": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "spatial_control_logic": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "spatial_feedback_signal": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "spatial_causal_lag": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      }
+    }
+  },
+  "config": {
+    "file_path": "F:\\pythonProject9\\main_scripts\\work_dirs\\oscgrid\\oscgrid_binary_project9.csv",
+    "train_row_start": 0,
+    "train_row_end": 200000,
+    "test_row_start": 4429439,
+    "test_row_end": 4629439,
+    "feature_col_start": 1,
+    "feature_col_end": 18,
+    "feature_catalog_mode": "swat",
+    "remove_zero_var": true,
+    "sr_clean": false,
+    "sr_window": 3,
+    "sr_quantile": 0.995,
+    "sr_replace_window": 5,
+    "scaler_fit": "train",
+    "lr": 0.0001,
+    "epochs": 10,
+    "patience": 10,
+    "min_delta": 0.0,
+    "lr_decay_every": 5,
+    "lr_decay_gamma": 0.5,
+    "min_lr": 1e-06,
+    "k": 3.0,
+    "win_size": 64,
+    "d_model": 64,
+    "n_heads": 4,
+    "e_layers": 1,
+    "d_ff": 128,
+    "dropout": 0.0,
+    "batch_size": 8,
+    "num_workers": 0,
+    "pin_memory": false,
+    "temperature": 10.0,
+    "point_merge": "mean",
+    "window_score_agg": "max",
+    "kg_dir": "F:\\pythonProject9\\main_scripts\\work_dirs\\oscgrid_kg",
+    "graph_edge_classes": "explicit,causal",
+    "graph_weight_mode": "confidence",
+    "graph_directed": false,
+    "semantic_stage_bonus": 0.15,
+    "semantic_family_bonus": 0.05,
+    "spatial_heads": 4,
+    "spatial_layers": 2,
+    "spatial_ff": 512,
+    "spatial_dropout": 0.0,
+    "interaction_mode": "cross_attn",
+    "interaction_heads": 0,
+    "interaction_dropout": 0.0,
+    "branch_fusion_mode": "gate",
+    "dynamic_prior_mix": 0.0,
+    "dynamic_gate_init": -2.0,
+    "dynamic_loss_weight": 0.0,
+    "temporal_loss_weight": 1.0,
+    "spatial_loss_weight": 1.0,
+    "rel_weight_physical": 1.0,
+    "rel_weight_control": 1.0,
+    "rel_weight_feedback": 1.0,
+    "rel_weight_causal": 1.0,
+    "rec_score_weight": 1.0,
+    "temporal_score_weight": 1.0,
+    "spatial_score_weight": 1.0,
+    "dynamic_score_weight": 0.0,
+    "score_norm": "zscore",
+    "score_norm_eps": 1e-06,
+    "score_calibration": "none",
+    "calibration_tail_quantile": 0.995,
+    "calibration_weight_floor": 0.25,
+    "calibration_weight_cap": 2.0,
+    "calibration_prior_rec": 0.5,
+    "calibration_prior_temporal": 0.5,
+    "calibration_prior_physical": 1.0,
+    "calibration_prior_control": 1.6,
+    "calibration_prior_feedback": 1.6,
+    "calibration_prior_causal": 0.0,
+    "skip_attribution": true,
+    "use_periodic_prior": false,
+    "periodic_mix": 0.3,
+    "periodic_period": 288,
+    "periodic_lengthscale": 1.0,
+    "threshold_method": "pot",
+    "anomaly_ratio": 0.5,
+    "threshold_scale": 1.0,
+    "kde_alpha": 0.04,
+    "iqr_multiplier": 1.5,
+    "mad_multiplier": 3.5,
+    "pot_quantile": 0.98,
+    "pot_min_exceedances": 30,
+    "min_consecutive_points": 3,
+    "max_gap_points": 0,
+    "val_ratio": 0.2,
+    "val_min_len": 512,
+    "val_tune_metric": "event_f1",
+    "val_tune_threshold_steps": 80,
+    "val_tune_q_low": 0.9,
+    "val_tune_q_high": 0.999,
+    "val_tune_min_consecutive_candidates": "1,2,3,4,5,6",
+    "val_tune_max_gap_candidates": "0,1,2",
+    "disable_val_tuning": false,
+    "use_phase_threshold": false,
+    "phase_period": 288,
+    "phase_offset": 0,
+    "phase_threshold_min_count": 16,
+    "phase_threshold_method": "pot",
+    "phase_threshold_scale": 1.0,
+    "anomaly_label_boost_enable": false,
+    "anomaly_label_boost_value": 0.1,
+    "anomaly_label_boost_scope": "test",
+    "eval_adjust": true,
+    "eval_causal_temporal_attention": false,
+    "eval_only": false,
+    "skip_plots": true,
+    "device": "cuda",
+    "seed": 42,
+    "work_dir": "F:\\pythonProject9\\main_scripts\\work_dirs\\all_baselines_paper\\paper\\oscgrid\\kgdiag",
+    "checkpoint_path": "",
+    "backbone": "stp_transformer_ad",
+    "score_mode": "mean_window"
+  },
+  "score_component_stats": {
+    "rec": {
+      "mean": 1.3528755289371475e-06,
+      "std": 9.356985174235888e-06
+    },
+    "temporal": {
+      "mean": 151.82708740234375,
+      "std": 15.156098365783691
+    },
+    "spatial": {
+      "mean": 128.20993041992188,
+      "std": 2.0168323516845703
+    },
+    "dynamic": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "spatial_physical_flow": {
+      "mean": 67.6842041015625,
+      "std": 3.205549955368042
+    },
+    "spatial_control_logic": {
+      "mean": 70.6236801147461,
+      "std": 2.4868361949920654
+    },
+    "spatial_feedback_signal": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "spatial_causal_lag": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "spatial_rel": {
+      "mean": 138.30801391601562,
+      "std": 5.561039924621582
+    }
+  },
+  "relation_component_stats": {
+    "physical_flow": {
+      "mean": 67.6842041015625,
+      "std": 3.205549955368042
+    },
+    "control_logic": {
+      "mean": 70.6236801147461,
+      "std": 2.4868361949920654
+    },
+    "feedback_signal": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "causal_lag": {
+      "mean": 0.0,
+      "std": 1e-06
+    }
+  },
+  "relation_point_summary": {
+    "per_relation": {
+      "physical_flow": {
+        "mean_normal": 67.30292510986328,
+        "mean_anomaly": 75.69096374511719,
+        "delta": 8.388038635253906,
+        "abs_delta": 8.388038635253906,
+        "std": 1.2725865840911865
+      },
+      "control_logic": {
+        "mean_normal": 70.26116943359375,
+        "mean_anomaly": 78.97953033447266,
+        "delta": 8.718360900878906,
+        "abs_delta": 8.718360900878906,
+        "std": 1.2733455896377563
+      },
+      "feedback_signal": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      },
+      "causal_lag": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      }
+    },
+    "dominant_by_abs_delta": "control_logic",
+    "ranking_by_abs_delta": [
+      {
+        "relation": "control_logic",
+        "abs_delta": 8.718360900878906
+      },
+      {
+        "relation": "physical_flow",
+        "abs_delta": 8.388038635253906
+      },
+      {
+        "relation": "feedback_signal",
+        "abs_delta": 0.0
+      },
+      {
+        "relation": "causal_lag",
+        "abs_delta": 0.0
+      }
+    ]
+  },
+  "relation_window_summary": {
+    "per_relation": {
+      "physical_flow": {
+        "mean_normal": 80.29885864257812,
+        "mean_anomaly": 81.07958221435547,
+        "delta": 0.7807235717773438,
+        "abs_delta": 0.7807235717773438,
+        "std": 1.262279987335205
+      },
+      "control_logic": {
+        "mean_normal": 78.00392150878906,
+        "mean_anomaly": 81.11492919921875,
+        "delta": 3.1110076904296875,
+        "abs_delta": 3.1110076904296875,
+        "std": 3.2270727157592773
+      },
+      "feedback_signal": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      },
+      "causal_lag": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      }
+    },
+    "dominant_by_abs_delta": "control_logic",
+    "ranking_by_abs_delta": [
+      {
+        "relation": "control_logic",
+        "abs_delta": 3.1110076904296875
+      },
+      {
+        "relation": "physical_flow",
+        "abs_delta": 0.7807235717773438
+      },
+      {
+        "relation": "feedback_signal",
+        "abs_delta": 0.0
+      },
+      {
+        "relation": "causal_lag",
+        "abs_delta": 0.0
+      }
+    ]
+  },
+  "shapes": {
+    "train_scaled": [
+      160000,
+      17
+    ],
+    "val_scaled": [
+      40000,
+      17
+    ],
+    "test_scaled": [
+      200000,
+      17
+    ],
+    "train_windows": 159937,
+    "val_windows": 39937,
+    "test_windows": 199937
+  }
+}

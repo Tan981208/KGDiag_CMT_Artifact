@@ -1,0 +1,73 @@
+{
+  "graph_name": "SWaT Heterogeneous Knowledge Graph",
+  "node_types": [
+    {
+      "node_type": "sensor",
+      "description": "Continuous observed sensor signal."
+    },
+    {
+      "node_type": "actuator",
+      "description": "Discrete actuator command or valve state."
+    },
+    {
+      "node_type": "state",
+      "description": "Controller or pump state variable."
+    },
+    {
+      "node_type": "stage",
+      "description": "Process-stage context node."
+    }
+  ],
+  "edge_classes": [
+    {
+      "edge_class": "explicit",
+      "description": "Engineering prior edges from process topology."
+    },
+    {
+      "edge_class": "causal",
+      "description": "Lagged causal edges discovered from normal data."
+    },
+    {
+      "edge_class": "implicit",
+      "description": "Model-learned latent refinement edges."
+    }
+  ],
+  "relation_types": [
+    {
+      "relation_type": "belongs_to_stage",
+      "edge_class": "explicit"
+    },
+    {
+      "relation_type": "stage_sequence",
+      "edge_class": "explicit"
+    },
+    {
+      "relation_type": "physical_flow",
+      "edge_class": "explicit"
+    },
+    {
+      "relation_type": "control_logic",
+      "edge_class": "explicit"
+    },
+    {
+      "relation_type": "feedback_signal",
+      "edge_class": "explicit"
+    },
+    {
+      "relation_type": "causal_lag",
+      "edge_class": "causal"
+    },
+    {
+      "relation_type": "implicit_learned",
+      "edge_class": "implicit"
+    }
+  ],
+  "edge_properties": [
+    "lag",
+    "weight",
+    "confidence",
+    "source",
+    "is_static",
+    "description"
+  ]
+}

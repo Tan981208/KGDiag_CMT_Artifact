@@ -1,0 +1,20 @@
+{
+  "dataset": "SWaT A12 Mar 2026 OT",
+  "source_csv": "F:\\dataset\\SWAT2026\\SWaT.A12_Mar 2026\\SWaT.A12_OTDataset_Mar_26\\11-Mar-2026_0900_1700.csv",
+  "file_path": "F:\\pythonProject9\\main_scripts\\work_dirs\\swat2026_a12\\swat2026_a12_project9.csv",
+  "rows": 28860,
+  "num_features": 86,
+  "attack_start": "2026-03-11 13:00:00",
+  "train_end": "2026-03-11 12:00:00",
+  "train_row_start": 0,
+  "train_row_end": 10800,
+  "test_row_start": 10800,
+  "test_row_end": 28860,
+  "feature_col_start": 1,
+  "feature_col_end": 87,
+  "test_normal_rows": 3600,
+  "test_attack_rows": 14460,
+  "label_policy": "0 before 13:00:00, 1 from 13:00:00 to end; training uses only rows before 12:00:00.",
+  "expected_event_policy": "11 event-level attack labels are extracted from the attack table embedded as an image in Dataset Info Sheet A.12.docx.",
+  "num_expected_events": 11
+}

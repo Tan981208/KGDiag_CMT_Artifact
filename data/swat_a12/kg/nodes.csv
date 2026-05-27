@@ -1,0 +1,70 @@
+node_id,display_name,node_type,signal_family,stage_id,entity_class,is_observed,source,description
+signal::p1_state,P1_STATE,state,state,P1,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::lit_101,LIT 101,sensor,lit,P1,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::fit_101,FIT 101,sensor,fit,P1,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::mv_101,MV 101,actuator,mv,P1,observed_signal,True,dataset_preprocessing,actuator node retained after SWaT preprocessing.
+signal::p101_status,P101 Status,state,status,P1,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::p2_state,P2_STATE,state,state,P2,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::fit_201,FIT 201,sensor,fit,P2,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::ait_201,AIT 201,sensor,ait,P2,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::ait_202,AIT 202,sensor,ait,P2,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::ait_203,AIT 203,sensor,ait,P2,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::mv_201,MV 201,actuator,mv,P2,observed_signal,True,dataset_preprocessing,actuator node retained after SWaT preprocessing.
+signal::p201_status,P201 Status,state,status,P2,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::p202_status,P202 Status,state,status,P2,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::p203_status,P203 Status,state,status,P2,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::p204_status,P204 Status,state,status,P2,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::p205_status,P205 Status,state,status,P2,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::p206_status,P206 Status,state,status,P2,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::p207_status,P207 Status,state,status,P2,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::p208_status,P208 Status,state,status,P2,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::lsll_203,LSLL 203,sensor,lsl,P2,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::p3_state,P3_STATE,state,state,P3,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::ait_301,AIT 301,sensor,ait,P3,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::ait_302,AIT 302,sensor,ait,P3,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::ait_303,AIT 303,sensor,ait,P3,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::lit_301,LIT 301,sensor,lit,P3,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::fit_301,FIT 301,sensor,fit,P3,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::dpit_301,DPIT 301,sensor,dpit,P3,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::mv_302,MV 302,actuator,mv,P3,observed_signal,True,dataset_preprocessing,actuator node retained after SWaT preprocessing.
+signal::mv_304,MV 304,actuator,mv,P3,observed_signal,True,dataset_preprocessing,actuator node retained after SWaT preprocessing.
+signal::p301_status,P301 Status,state,status,P3,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::p4_state,P4_STATE,state,state,P4,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::lit_401,LIT 401,sensor,lit,P4,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::fit_401,FIT 401,sensor,fit,P4,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::ait_402,AIT 402,sensor,ait,P4,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::p401_status,P401 Status,state,status,P4,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::p403_status,P403 Status,state,status,P4,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::uv401,UV401,sensor,uv,P4,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::p5_state,P5_STATE,state,state,P5,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::fit_501,FIT 501,sensor,fit,P5,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::fit_502,FIT 502,sensor,fit,P5,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::fit_503,FIT 503,sensor,fit,P5,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::fit_504,FIT 504,sensor,fit,P5,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::ait_501,AIT 501,sensor,ait,P5,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::ait_502,AIT 502,sensor,ait,P5,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::ait_503,AIT 503,sensor,ait,P5,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::ait_504,AIT 504,sensor,ait,P5,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::pit_501,PIT 501,sensor,pit,P5,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::pit_502,PIT 502,sensor,pit,P5,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::pit_503,PIT 503,sensor,pit,P5,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::p501_status,P501 Status,state,status,P5,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::p501_speed,P501 Speed,signal,other,P5,observed_signal,True,dataset_preprocessing,signal node retained after SWaT preprocessing.
+signal::mv_501,MV 501,actuator,mv,P5,observed_signal,True,dataset_preprocessing,actuator node retained after SWaT preprocessing.
+signal::mv_502,MV 502,actuator,mv,P5,observed_signal,True,dataset_preprocessing,actuator node retained after SWaT preprocessing.
+signal::mv_503,MV 503,actuator,mv,P5,observed_signal,True,dataset_preprocessing,actuator node retained after SWaT preprocessing.
+signal::mv_504,MV 504,actuator,mv,P5,observed_signal,True,dataset_preprocessing,actuator node retained after SWaT preprocessing.
+signal::p6_state,P6_STATE,state,state,P6,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::lit_601,LIT 601,sensor,lit,P6,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::lit_602,LIT 602,sensor,lit,P6,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::fit_601,FIT 601,sensor,fit,P6,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::fit_602,FIT 602,sensor,fit,P6,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::p601_status,P601 Status,state,status,P6,observed_signal,True,dataset_preprocessing,state node retained after SWaT preprocessing.
+signal::lsh_601,LSH 601,sensor,lsh,P6,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+signal::lsl_601,LSL 601,sensor,lsl,P6,observed_signal,True,dataset_preprocessing,sensor node retained after SWaT preprocessing.
+stage::p1,P1,stage,stage,P1,stage,False,engineering_prior,SWaT process stage P1.
+stage::p2,P2,stage,stage,P2,stage,False,engineering_prior,SWaT process stage P2.
+stage::p3,P3,stage,stage,P3,stage,False,engineering_prior,SWaT process stage P3.
+stage::p4,P4,stage,stage,P4,stage,False,engineering_prior,SWaT process stage P4.
+stage::p5,P5,stage,stage,P5,stage,False,engineering_prior,SWaT process stage P5.
+stage::p6,P6,stage,stage,P6,stage,False,engineering_prior,SWaT process stage P6.

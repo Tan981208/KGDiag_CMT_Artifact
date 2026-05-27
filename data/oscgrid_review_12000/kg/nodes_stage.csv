@@ -1,0 +1,5 @@
+node_id,display_name,node_type,signal_family,stage_id,entity_class,is_observed,source,description
+stage::busbar,BUSBAR,stage,stage,BUSBAR,stage,False,oscgrid_prior,OscGrid stage context: BUSBAR.
+stage::cableline,CABLELINE,stage,stage,CABLELINE,stage,False,oscgrid_prior,OscGrid stage context: CABLELINE.
+stage::current,CURRENT,stage,stage,CURRENT,stage,False,oscgrid_prior,OscGrid stage context: CURRENT.
+stage::grid,GRID,stage,stage,GRID,stage,False,oscgrid_prior,OscGrid stage context: GRID.

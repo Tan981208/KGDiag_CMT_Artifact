@@ -1,0 +1,5 @@
+edge_id,src_id,dst_id,relation_type,edge_class,lag,weight,confidence,source,is_static,description
+edge::ua_bb::causal_lag::ua_cl,signal::ua_bb,signal::ua_cl,causal_lag,causal,1,0.7,0.7,engineering_prior,True,Lagged effect from busbar to cable line.
+edge::ub_bb::causal_lag::ub_cl,signal::ub_bb,signal::ub_cl,causal_lag,causal,1,0.7,0.7,engineering_prior,True,Lagged effect from busbar to cable line.
+edge::uc_bb::causal_lag::uc_cl,signal::uc_bb,signal::uc_cl,causal_lag,causal,1,0.7,0.7,engineering_prior,True,Lagged effect from busbar to cable line.
+edge::un_bb::causal_lag::un_cl,signal::un_bb,signal::un_cl,causal_lag,causal,1,0.7,0.7,engineering_prior,True,Lagged effect from busbar to cable line.

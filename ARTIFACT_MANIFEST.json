@@ -1,0 +1,39 @@
+{
+  "artifact": "F:\\pythonProject9\\KGDiag_CMT_Artifact",
+  "created_at": "2026-05-25T22:48:15",
+  "source_root": "F:\\pythonProject9",
+  "paper_root": "C:\\Users\\admin\\Desktop\\pvldbstyle-master",
+  "notes": [
+    "OscGrid is included as a 12,000-row review subset; full local source path is recorded in DATA.md.",
+    "Large checkpoints and raw score arrays are excluded from the CMT package."
+  ],
+  "documentation_added": [
+    "REPRODUCE.md",
+    "environment.yml",
+    "requirements-lock.txt",
+    "LICENSE",
+    "DATA_LICENSE.md"
+  ],
+  "review_environment": {
+    "python": "3.12.4",
+    "platform": "Windows 11",
+    "torch": "2.5.0+cpu",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scikit_learn": "1.4.2",
+    "scipy": "1.13.1",
+    "matplotlib": "3.8.4"
+  },
+  "updated_at": "2026-05-28T05:33:17",
+  "github_preparation": {
+    "paper_snapshot": "synchronized from C:/Users/admin/Desktop/pvldbstyle-master/main.tex",
+    "swat_a12_kg": "contains explicit, causal_lag, and implicit_learned edges",
+    "causal_lag_method": "normal training segment lagged correlation with validation report",
+    "neo4j_helpers": [
+      "scripts/load_swat_kg_to_neo4j.py",
+      "scripts/add_swat_causal_lag_edges.py",
+      "scripts/swat_kg_neo4j_queries.cypher",
+      "scripts/swat_kg_neo4j_style.grass"
+    ]
+  }
+}

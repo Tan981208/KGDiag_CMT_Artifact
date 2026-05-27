@@ -1,0 +1,16 @@
+{
+  "dataset": "WADI A1 classic",
+  "normal_rows": 30000,
+  "attack_rows": 27014,
+  "num_features": 123,
+  "num_attack_events": 16,
+  "positive_attack_points": 9985,
+  "file_path": "F:\\pythonProject9\\main_scripts\\work_dirs\\wadi_a1_classic\\wadi_a1_classic_project9.csv",
+  "kg_dir": "F:\\pythonProject9\\main_scripts\\work_dirs\\wadi_a1_classic\\wadi_empty_kg",
+  "train_row_start": 0,
+  "train_row_end": 30000,
+  "test_row_start": 30000,
+  "test_row_end": 57014,
+  "feature_col_start": 3,
+  "feature_col_end": 126
+}

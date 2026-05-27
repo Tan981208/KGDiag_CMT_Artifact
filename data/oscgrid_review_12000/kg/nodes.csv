@@ -1,0 +1,22 @@
+node_id,display_name,node_type,signal_family,stage_id,entity_class,is_observed,source,description
+signal::ia,IA,sensor,current,CURRENT,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::ib,IB,sensor,current,CURRENT,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::ic,IC,sensor,current,CURRENT,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::ua_bb,UA BB,sensor,voltage_phase_bb,BUSBAR,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::ub_bb,UB BB,sensor,voltage_phase_bb,BUSBAR,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::uc_bb,UC BB,sensor,voltage_phase_bb,BUSBAR,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::un_bb,UN BB,sensor,voltage_phase_bb,BUSBAR,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::uab_bb,UAB BB,sensor,voltage_line_bb,BUSBAR,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::ubc_bb,UBC BB,sensor,voltage_line_bb,BUSBAR,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::uca_bb,UCA BB,sensor,voltage_line_bb,BUSBAR,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::ua_cl,UA CL,sensor,voltage_phase_cl,CABLELINE,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::ub_cl,UB CL,sensor,voltage_phase_cl,CABLELINE,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::uc_cl,UC CL,sensor,voltage_phase_cl,CABLELINE,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::un_cl,UN CL,sensor,voltage_phase_cl,CABLELINE,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::uab_cl,UAB CL,sensor,voltage_line_cl,CABLELINE,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::ubc_cl,UBC CL,sensor,voltage_line_cl,CABLELINE,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+signal::uca_cl,UCA CL,sensor,voltage_line_cl,CABLELINE,observed_signal,True,oscgrid_prior,OscGrid observed channel.
+stage::busbar,BUSBAR,stage,stage,BUSBAR,stage,False,oscgrid_prior,OscGrid stage context: BUSBAR.
+stage::cableline,CABLELINE,stage,stage,CABLELINE,stage,False,oscgrid_prior,OscGrid stage context: CABLELINE.
+stage::current,CURRENT,stage,stage,CURRENT,stage,False,oscgrid_prior,OscGrid stage context: CURRENT.
+stage::grid,GRID,stage,stage,GRID,stage,False,oscgrid_prior,OscGrid stage context: GRID.

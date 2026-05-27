@@ -1,0 +1,41 @@
+{
+  "node_labels": [
+    {
+      "node_type": "sensor",
+      "description": "OscGrid analog measurement channel."
+    },
+    {
+      "node_type": "stage",
+      "description": "Stage/context node for OscGrid electrical groups."
+    }
+  ],
+  "edge_types": [
+    {
+      "relation_type": "physical_flow",
+      "edge_class": "explicit",
+      "description": "Electrical coupling and Ohm-law proxy edges."
+    },
+    {
+      "relation_type": "control_logic",
+      "edge_class": "explicit",
+      "description": "KVL/KCL-style algebraic consistency and phase-balance proxy edges."
+    },
+    {
+      "relation_type": "feedback_signal",
+      "edge_class": "explicit",
+      "description": "Reverse/diagnostic reflection edges such as neutral and line-voltage feedback."
+    },
+    {
+      "relation_type": "causal_lag",
+      "edge_class": "causal"
+    },
+    {
+      "relation_type": "belongs_to_stage",
+      "edge_class": "explicit"
+    },
+    {
+      "relation_type": "stage_sequence",
+      "edge_class": "explicit"
+    }
+  ]
+}

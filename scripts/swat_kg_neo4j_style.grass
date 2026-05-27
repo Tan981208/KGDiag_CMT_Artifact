@@ -1,0 +1,83 @@
+node {
+  caption: "{display_name}";
+  color: #A5ABB6;
+  diameter: 34px;
+}
+
+node.Sensor {
+  caption: "{display_name}";
+  color: #4E79A7;
+  diameter: 36px;
+}
+
+node.Actuator {
+  caption: "{display_name}";
+  color: #F28E2B;
+  diameter: 38px;
+}
+
+node.State {
+  caption: "{display_name}";
+  color: #7B2CBF;
+  diameter: 40px;
+}
+
+node.Stage {
+  caption: "{display_name}";
+  color: #6C757D;
+  diameter: 44px;
+}
+
+node.KGEntity {
+  caption: "{display_name}";
+  color: #8CD17D;
+  diameter: 32px;
+}
+
+relationship {
+  caption: "<type>";
+  color: #A5ABB6;
+  shaft-width: 2px;
+}
+
+relationship.PHYSICAL_FLOW {
+  caption: "physical_flow";
+  color: #59A14F;
+  shaft-width: 4px;
+}
+
+relationship.CONTROL_LOGIC {
+  caption: "control_logic";
+  color: #E15759;
+  shaft-width: 4px;
+}
+
+relationship.FEEDBACK_SIGNAL {
+  caption: "feedback_signal";
+  color: #76B7B2;
+  shaft-width: 4px;
+}
+
+relationship.CAUSAL_LAG {
+  caption: "causal_lag";
+  color: #EDC948;
+  shaft-width: 3px;
+}
+
+relationship.IMPLICIT_LEARNED {
+  caption: "implicit";
+  color: #9C755F;
+  shaft-width: 2px;
+}
+
+relationship.BELONGS_TO_STAGE {
+  caption: "stage";
+  color: #BAB0AC;
+  shaft-width: 1px;
+}
+
+relationship.STAGE_SEQUENCE {
+  caption: "stage_sequence";
+  color: #444444;
+  shaft-width: 2px;
+}

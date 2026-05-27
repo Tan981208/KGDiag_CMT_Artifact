@@ -1,0 +1,1246 @@
+% VLDB template version of 2020-08-03 enhances the ACM template, version 1.7.0:
+% https://www.acm.org/publications/proceedings-template
+% The ACM Latex guide provides further information about the ACM template
+
+\documentclass[sigconf, nonacm]{acmart}
+
+%% PVLDB metadata for submission/review version
+\newcommand\vldbdoi{XX.XX/XXX.XX}
+\newcommand\vldbpages{XXX-XXX}
+
+% PVLDB Volume 20 corresponds to VLDB 2027
+\newcommand\vldbvolume{20}
+\newcommand\vldbissue{X}
+\newcommand\vldbyear{2027}
+
+\newcommand\vldbauthors{\authors}
+\newcommand\vldbtitle{\shorttitle}
+
+% Leave empty if no artifact URL is available.
+% Use only an appropriate public/anonymity-safe artifact URL if ready.
+\newcommand\vldbavailabilityurl{}
+
+% Use 'plain' for review/submission version; 'empty' is usually for camera-ready.
+\newcommand\vldbpagestyle{plain}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+
+\begin{document}
+\title{KGDiag: Knowledge-Guided Anomaly Diagnosis for Industrial Multivariate Time Series}
+
+%%
+%% The "author" command and its associated commands are used to define the authors and their affiliations.
+\author{Zeyu Tan}
+\affiliation{%
+	\institution{School of Information Science and Engineering, Southeast University\& Shenzhen Loop Area Institute}
+	\city{Nanjing}
+	\country{China}
+}
+\email{230248109@seu.edu.cn}
+
+
+\author{Liqun Fu}
+\affiliation{%
+	\institution{Xiamen University \& Shenzhen Loop Area Institute}
+	\city{Xiamen/Shenzhen}
+	\country{China}
+}
+\email{liqunfu@slai.edu.cn}
+
+\author{Hang Zhan}
+\affiliation{%
+	\institution{Purple Mountain Laboratories}
+	\city{Nanjing}
+	\postcode{210096}
+	\country{China}
+}
+\email{zhanxing@pmlabs.com.cn}
+
+\author{Yongming Huang}
+\affiliation{%
+	\institution{School of Information Science and Engineering, Southeast University \& Purple Mountain Laboratories}
+	\city{Nanjing}
+	\postcode{210096}
+	\country{China}
+}
+\email{huangym@seu.edu.cn}
+
+%%
+%% The abstract is a short summary of the work to be presented in the
+%% article.
+\begin{abstract}
+	Industrial multivariate time-series monitoring requires not only detecting anomalous timestamps but also explaining which variables are responsible and which process relations are violated. 
+	Existing anomaly detectors primarily output scalar anomaly scores, and their learned dependencies often remain unconstrained by physical topology, control logic, feedback mechanisms, or delayed causal relations. 
+	This limits their practical usefulness for operational diagnosis in industrial systems.
+	
+	We present \textsf{KGDiag}, a knowledge-guided anomaly diagnosis framework for industrial multivariate time series. 
+	\textsf{KGDiag} constructs a typed industrial knowledge graph that encodes physical-flow, control-logic, feedback-signal, and causal-lag relations among process variables. 
+	Based on this graph, \textsf{KGDiag} jointly models temporal association deviations and KG-guided spatial structural deviations through a dual-branch architecture with bidirectional cross-branch interaction and gated fusion. 
+	The framework detects anomalous timestamps by integrating reconstruction deviation, temporal association discrepancy, and KG-guided spatial discrepancy. 
+	Beyond binary detection, \textsf{KGDiag} decomposes spatial discrepancy into typed relation-level evidence and ranks suspicious variables over the industrial graph, enabling relation-level attribution and graph-based root-cause localization.
+	
+	We evaluate \textsf{KGDiag} on multivariate time-series datasets covering industrial control, water distribution, server monitoring, and power-grid monitoring scenarios. 
+	The results show that \textsf{KGDiag} is most beneficial on graph-rich industrial datasets, where explicit structural knowledge improves threshold-based detection and reduces event detection delay. 
+	On SWaT-A12, \textsf{KGDiag} further provides root-cause ranking and relation-level attribution results, suggesting that typed knowledge graphs can help move anomaly detection beyond scalar score prediction toward structured industrial diagnosis.
+\end{abstract}
+
+\maketitle
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\pagestyle{\vldbpagestyle}
+\begingroup\small\noindent\raggedright\textbf{PVLDB Reference Format:}\\
+\vldbauthors. \vldbtitle. PVLDB, \vldbvolume(\vldbissue): \vldbpages, \vldbyear.\\
+\href{https://doi.org/\vldbdoi}{doi:\vldbdoi}
+\endgroup
+\begingroup
+\renewcommand\thefootnote{}\footnote{\noindent
+This work is licensed under the Creative Commons BY-NC-ND 4.0 International License. Visit \url{https://creativecommons.org/licenses/by-nc-nd/4.0/} to view a copy of this license. For any use beyond those covered by this license, obtain permission by emailing \href{mailto:info@vldb.org}{info@vldb.org}. Copyright is held by the owner/author(s). Publication rights licensed to the VLDB Endowment. \\
+\raggedright Proceedings of the VLDB Endowment, Vol. \vldbvolume, No. \vldbissue\ %
+ISSN 2150-8097. \\
+\href{https://doi.org/\vldbdoi}{doi:\vldbdoi} \\
+}\addtocounter{footnote}{-1}\endgroup
+%%% VLDB block end %%%
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\ifdefempty{\vldbavailabilityurl}{}{
+\vspace{.3cm}
+\begingroup\small\noindent\raggedright\textbf{PVLDB Artifact Availability:}\\
+The source code, data, and/or other artifacts have been made available at \url{\vldbavailabilityurl}.
+\endgroup
+}
+%%% VLDB block end %%%
+
+\section{Introduction}
+
+Industrial monitoring systems continuously generate large-scale multivariate time-series data from sensors, actuators, and controllers~\cite{sanchez2018fault}. 
+Such data are not merely independent numerical streams~\cite{adepoju2022advancing}. 
+They are produced by physical flows, control rules, feedback loops, and delayed causal effects, forming a complex spatio-temporal data structure over process variables. 
+In practical industrial data systems, an anomaly is therefore not only a timestamp-wise outlier, but often a propagated event that involves multiple variables, process stages, and relation types~\cite{trirat2024universal}.
+
+This spatio-temporal nature creates a fundamental challenge for anomaly analysis. 
+A detector that only models temporal deviations may identify when an abnormal event occurs, but it may fail to explain how the abnormal evidence propagates across the process graph. 
+Conversely, a model that only learns variable correlations from data may capture statistical dependencies, but these dependencies can be unstable, spurious, or inconsistent with physical and control semantics~\cite{li2017mlog}. 
+As a result, existing anomaly detection pipelines often output scalar anomaly scores, leaving operators to manually inspect large numbers of variables and infer the violated process mechanism~\cite{ibidunmoye2015performance}. 
+This limits their usefulness for operational diagnosis, where users need to ask structured diagnostic queries such as which variables are suspicious, which process region is affected, and which type of industrial relation is likely violated.
+
+Recent AI-based multivariate time-series anomaly detectors have made substantial progress in reconstruction, forecasting, graph learning, and Transformer-based temporal modeling~\cite{yahya2025deep}. 
+However, most of them are designed primarily for score prediction rather than structured diagnosis. 
+Reconstruction-based and prediction-based models detect value deviations but provide limited relational evidence~\cite{su2019robust}. 
+Graph-based detectors model inter-variable dependencies, but many rely on learned or homogeneous graphs and do not distinguish heterogeneous industrial relations~\cite{ye2025heterogeneous}. 
+Transformer-based detectors capture long-range temporal associations, but their learned attention patterns are usually unconstrained by physical topology, control logic, feedback mechanisms, or delayed causal relations~\cite{yu2025review}. 
+Therefore, despite improved detection accuracy, current AI methods still provide insufficient support for relation-aware diagnosis over industrial time-series data.
+
+To address this gap, we propose \textsf{KGDiag}, a knowledge-guided anomaly diagnosis framework for industrial multivariate time series. 
+The key idea is to treat anomaly diagnosis as a structured spatio-temporal reasoning problem over both time-series observations and an industrial knowledge graph. 
+\textsf{KGDiag} constructs a typed industrial KG that encodes physical-flow, control-logic, feedback-signal, and causal-lag relations among process variables. 
+It then combines temporal association modeling with KG-guided spatial association modeling in a dual-branch architecture. 
+The temporal branch captures deviations from expected temporal association patterns, while the spatial branch compares learned variable interactions with KG-derived structural priors. 
+A bidirectional cross-branch interaction module further aligns temporal dynamics with knowledge-guided spatial evidence before gated fusion and reconstruction.
+
+Beyond timestamp-level anomaly detection, \textsf{KGDiag} supports structured diagnostic queries. 
+It decomposes KG-guided spatial discrepancy into typed relation-level evidence and ranks suspicious variables over the industrial graph. 
+Thus, the output is not only an anomaly score, but also a diagnostic result consisting of anomalous timestamps, suspicious process-variable nodes, and likely abnormal relation types. 
+This design helps bridge the gap between AI-based anomaly scoring and structured diagnostic querying over complex industrial time-series data.
+
+The main contributions of this work are summarized as follows:
+\begin{itemize}
+	\item We formulate industrial anomaly analysis as a structured spatio-temporal diagnosis problem and propose \textsf{KGDiag}, a knowledge-guided framework that integrates temporal association modeling with KG-constrained spatial association learning over typed process relations.
+	
+	\item We construct a typed industrial knowledge graph that encodes physical-flow, control-logic, feedback-signal, and causal-lag dependencies, and incorporate it into spatial association modeling through KG masks, relation-type biases, and KG-derived spatial priors.
+	
+	\item We design a dual-branch spatio-temporal association network with bidirectional cross-branch interaction and gated fusion, enabling temporal dynamics and KG-guided spatial evidence to be jointly modeled.
+	
+	\item We develop relation-aware diagnostic scoring that supports anomaly detection, graph-based root-cause localization, and relation-level attribution over industrial time-series events.
+\end{itemize}
+
+\section{Related Work}
+
+\subsection{Multivariate Time-Series Anomaly Detection}
+
+Multivariate time-series anomaly detection has been widely studied in industrial monitoring, cyber-physical systems, and service infrastructure monitoring. 
+Existing methods commonly detect anomalies through reconstruction errors, probabilistic modeling, forecasting deviations, or learned inter-variable dependencies~\cite{su2019robust,audibert2020usad,deng2021graph}. 
+These approaches are effective for identifying abnormal values or temporal deviations, but they usually output scalar anomaly scores and provide limited evidence about which industrial relations are violated.
+
+Graph-based methods further model dependencies among variables using graph neural networks or graph attention mechanisms~\cite{deng2021graph}. 
+However, many graph-based detectors either infer graph structures from data or use homogeneous adjacency matrices. 
+Such designs are limited for industrial systems, where variables are connected by heterogeneous mechanisms such as physical flows, control logic, feedback loops, and delayed causal effects. 
+As a result, existing graph-based detectors improve dependency modeling but remain insufficient for relation-level diagnosis and graph-based root-cause localization.
+
+\subsection{Transformer-based Anomaly Detection}
+
+Transformer architectures have been widely adopted for time-series anomaly detection because self-attention can capture long-range dependencies and support parallel sequence modeling~\cite{vaswani2017attention}. 
+Representative methods reconstruct input windows, model temporal variations, or learn temporal associations to derive anomaly scores~\cite{tuli2022tranad,wu2022timesnet,xu2021anomaly}. 
+TranAD improves reconstruction-based detection through self-conditioning and adversarial-style training~\cite{tuli2022tranad}, while TimesNet captures multi-period temporal variations through two-dimensional temporal representations~\cite{wu2022timesnet}. 
+Nevertheless, these methods mainly focus on temporal or value-level deviations and do not explicitly verify whether learned dependencies are consistent with industrial process knowledge.
+
+Anomaly Transformer is particularly related to our temporal branch because it introduces association discrepancy by comparing learned temporal associations with prior temporal associations~\cite{xu2021anomaly}. 
+However, its prior is mainly defined in the temporal dimension and is not designed to represent typed industrial relations. 
+\textsf{KGDiag} builds on the idea of association discrepancy but extends it from temporal dependency modeling to knowledge-guided spatio-temporal diagnosis by combining temporal association discrepancy with KG-guided spatial association discrepancy.
+
+\subsection{Knowledge-Guided and Graph-based Diagnosis}
+
+Industrial systems contain rich domain knowledge, including physical topology, process stages, control rules, feedback mechanisms, and delayed causal dependencies. 
+Knowledge graphs provide a natural representation for encoding heterogeneous entities and typed relations~\cite{ji2021survey}. 
+However, existing knowledge-guided anomaly detection methods often use domain knowledge mainly as auxiliary features, predefined adjacency matrices, or post-hoc explanation tools. 
+Moreover, many graph-based diagnosis models treat all edges as homogeneous, making it difficult to distinguish different industrial failure mechanisms.
+
+\textsf{KGDiag} differs from prior work in three aspects. 
+First, it constructs a typed industrial knowledge graph representing physical-flow, control-logic, feedback-signal, and causal-lag relations. 
+Second, it incorporates the typed KG into spatial association modeling through KG masks, relation-type biases, and KG-derived spatial priors. 
+Third, it decomposes spatial association discrepancy by relation type, enabling relation-level attribution and graph-based suspicious variable localization. 
+In this way, \textsf{KGDiag} moves beyond graph-based feature propagation toward structured anomaly diagnosis over industrial multivariate time series.
+
+\section{Preliminaries and Problem Formulation}
+
+\subsection{Industrial Multivariate Time Series}
+
+We consider an industrial monitoring system with $N$ process variables, including sensor readings, actuator states, and controller measurements. 
+The observed multivariate time series is denoted as
+\begin{equation}
+	\mathbf{X}
+	=
+	[\mathbf{x}_1^\top;\mathbf{x}_2^\top;\ldots;\mathbf{x}_T^\top]
+	\in \mathbb{R}^{T \times N},
+\end{equation}
+where $\mathbf{x}_t \in \mathbb{R}^{N}$ represents all process-variable measurements at timestamp $t$. 
+Given a sliding window of length $L$, the input window ending at timestamp $t$ is
+\begin{equation}
+	\mathbf{X}_{t-L+1:t}
+	=
+	[\mathbf{x}_{t-L+1}^\top;\ldots;\mathbf{x}_{t}^\top]
+	\in \mathbb{R}^{L \times N}.
+\end{equation}
+Unless otherwise specified, the anomaly score of this window is assigned to its ending timestamp $t$.
+
+The goal is to assign an anomaly score $s_t$ to each timestamp and, beyond scalar anomaly detection, provide structured diagnostic evidence by identifying suspicious variables and relation types.
+
+\subsection{Industrial Knowledge Graph}
+
+Industrial process variables are connected by physical flows, control dependencies, feedback loops, delayed causal relations, and data-driven auxiliary dependencies. 
+We represent such structured knowledge as a typed industrial knowledge graph:
+\begin{equation}
+	\mathcal{G} = (\mathcal{V}, \mathcal{E}, \mathcal{R}),
+\end{equation}
+where $\mathcal{V}=\{v_1,\ldots,v_N\}$ denotes process-variable nodes, $\mathcal{E}$ denotes directed typed edges, and $\mathcal{R}$ denotes the full KG relation set. 
+Each edge is written as
+\begin{equation}
+	e_{ij}^{r} = (v_i, r, v_j), \quad r \in \mathcal{R}.
+\end{equation}
+
+We distinguish the full KG relation set $\mathcal{R}$ from the diagnostic relation set $\mathcal{R}_{diag}$. 
+The diagnostic relation set includes
+\begin{equation}
+	\mathcal{R}_{diag}
+	=
+	\{
+	\textit{physical\_flow},
+	\textit{control\_logic},
+	\textit{feedback\_signal},
+	\textit{causal\_lag}
+	\}.
+\end{equation}
+Auxiliary relations such as \textit{implicit\_learned} may be included in $\mathcal{R}$ for spatial structural modeling, but they are not treated as relation-level ground truth.
+
+The KG is transformed into three structural tensors:
+\begin{equation}
+	\mathbf{M}^{KG}\in\{0,1\}^{N\times N},\quad
+	\mathbf{P}^{KG}\in\mathbb{R}^{N\times N},\quad
+	\mathbf{R}^{KG}\in\mathbb{Z}^{N\times N}.
+\end{equation}
+Here, $\mathbf{M}^{KG}$ is the adjacency mask, $\mathbf{P}^{KG}$ is the normalized spatial prior derived from edge weights, and $\mathbf{R}^{KG}$ stores relation-type indices over the full relation set $\mathcal{R}$, with a null-relation index assigned to node pairs without KG-supported edges.
+
+\subsection{Problem Definition}
+
+Given an input window $\mathbf{X}_{t-L+1:t}$ and an industrial KG $\mathcal{G}$, \textsf{KGDiag} learns an anomaly diagnosis function:
+\begin{equation}
+	f_{\theta}: (\mathbf{X}_{t-L+1:t}, \mathcal{G})
+	\rightarrow 
+	(s_t, \mathbf{c}_t, \mathbf{q}_t),
+\end{equation}
+where $s_t \in \mathbb{R}$ is the timestamp-level anomaly score, $\mathbf{c}_t \in \mathbb{R}^{|\mathcal{R}_{diag}|}$ represents relation-level diagnostic contributions over validated diagnostic relation types, and $\mathbf{q}_t \in \mathbb{R}^{N}$ denotes node-level suspiciousness scores for graph-based localization.
+
+A timestamp is predicted as anomalous if
+\begin{equation}
+	\hat{y}_t = \mathbb{I}(s_t > \delta),
+\end{equation}
+where $\delta$ is estimated from training or validation anomaly scores. 
+Thus, \textsf{KGDiag} jointly answers whether the current window is anomalous, which variables or graph regions are suspicious, and which diagnostic relation types provide the main evidence.
+
+\section{Methodology}
+
+\subsection{Overview}
+
+We propose \textsf{KGDiag}, a knowledge-guided anomaly diagnosis framework for industrial multivariate time series. 
+Its core idea is to jointly model temporal dependency deviations and KG-guided spatial structural deviations. 
+As shown in Figure~\ref{fig:overall}, \textsf{KGDiag} consists of five modules: unified input and KG structural indexing, dual-branch temporal and spatial encoding, bidirectional cross-branch interaction, gated fusion and reconstruction, and diagnostic output generation.
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=\textwidth]{figures/kgdiag_overall.png}
+	\caption{Overall architecture of \textsf{KGDiag}. 
+		(A) The unified input consists of an industrial multivariate time-series window and a typed knowledge graph, which is transformed into KG structural indices including the adjacency mask, relation-type matrix, and spatial prior. 
+		(B) The dual-branch Transformer encoding module models the input from two complementary token views: the temporal-token view captures timestamp-wise temporal associations and compares them with temporal priors, while the spatial-token view performs KG-constrained graph attention to learn process-variable-level spatial associations under knowledge-guided structural constraints. 
+		(C) The bidirectional cross-branch attention module exchanges information between temporal dynamics and KG-guided spatial dependencies. 
+		(D) The gated fusion and reconstruction module integrates the interacted temporal and spatial representations and reconstructs the input window through an MLP decoder. 
+		(E) The diagnostic output module produces timestamp-level anomaly scores, relation-level attribution, and graph-based root-cause localization.}
+	\label{fig:overall}
+\end{figure*}
+
+Given an input window $\mathbf{X}_{t-L+1:t}\in\mathbb{R}^{L\times N}$, the temporal branch extracts $\mathbf{H}^{T}$ and computes temporal association discrepancy $D_t^{T}$, while the KG-guided spatial branch extracts $\mathbf{H}^{G}$ and computes spatial association discrepancy $D_t^{G}$. 
+After bidirectional cross-branch interaction, the updated representations $\tilde{\mathbf{H}}^{T}$ and $\tilde{\mathbf{H}}^{G}$ are fused by
+\begin{equation}
+	\mathbf{H}^{ST}
+	=
+	\mathbf{G} \odot \tilde{\mathbf{H}}^{T}
+	+
+	(1-\mathbf{G}) \odot \tilde{\mathbf{H}}^{G},
+\end{equation}
+where $\mathbf{G}$ is a learnable fusion gate. 
+The fused representation is reconstructed to obtain $\hat{\mathbf{X}}_{t-L+1:t}$, and the final anomaly score is
+\begin{equation}
+	s_t
+	=
+	\alpha R_t^{point}
+	+
+	\beta D_t^{T}
+	+
+	\gamma D_t^{G}.
+\end{equation}
+For relation-level diagnosis, the KG-guided spatial discrepancy is further decomposed into relation-specific terms $\{D_t^{G,r}\}_{r\in\mathcal{R}_{diag}}$. 
+These terms are used as diagnostic evidence for identifying likely abnormal relation types, without redefining the overall spatial discrepancy $D_t^{G}$ used in anomaly scoring. 
+Thus, \textsf{KGDiag} produces not only anomaly scores but also suspicious variables and likely abnormal relation types.
+
+\subsection{Typed Industrial Knowledge Graph Construction}
+
+Industrial variables are connected by physical flows, control rules, feedback signals, and delayed causal dependencies. 
+To encode such domain knowledge, \textsf{KGDiag} constructs a typed industrial knowledge graph $\mathcal{G}=(\mathcal{V},\mathcal{E},\mathcal{R})$, where each node $v_i\in\mathcal{V}$ corresponds to the $i$-th process variable and each directed typed edge is written as $e_{ij}^{r}=(v_i,r,v_j)$.
+
+\subsubsection{Hybrid KG Construction Pipeline}
+
+The typed KG is constructed through a hybrid pipeline that combines expert-defined industrial knowledge, optional LLM-assisted relation candidate extraction, data-driven auxiliary dependency mining, rule/data validation, and human verification. 
+Expert-defined knowledge forms the backbone of the KG, since high-confidence process relations should be grounded in engineering logic rather than inferred only from data. 
+Specifically, physical-flow, control-logic, and feedback-signal edges are derived from available process topology, variable descriptions, control rules, and feedback mechanisms.
+
+We use the LLM only as an auxiliary relation-proposal tool rather than as an authoritative source of industrial knowledge. 
+Given variable names, tag descriptions, and process-stage metadata, the LLM may propose candidate typed relations that are potentially missing from manually specified rules~\cite{huang2025collaborative}. 
+These candidates are accepted only after relation-specific rule filtering, validation against normal-operation data when applicable, and human verification. 
+Thus, LLM-assisted extraction is used only to improve candidate coverage, while the final KG remains constrained by engineering rules and data evidence.
+
+In addition to expert-defined relation types, we include auxiliary implicit dependencies mined from normal-operation data. 
+For each pair of observed variables, we compute robust pairwise correlation on the normal training segment. 
+Pairs with stable high correlation are added as \textit{implicit\_learned} edges, with the edge weight given by the signed correlation coefficient and the confidence given by its absolute magnitude. 
+These edges are used as data-driven structural refinements, but they are not treated as manually verified physical, control, feedback, or causal-lag relations.
+
+The diagnostic relation set includes \textit{physical\_flow}, \textit{control\_logic}, \textit{feedback\_signal}, and \textit{causal\_lag}. 
+The \textit{physical\_flow} relation describes upstream-to-downstream propagation through material, water, power, or process flows; \textit{control\_logic} represents controller-actuator or rule-based dependencies; \textit{feedback\_signal} captures feedback from measured process states to control decisions; and \textit{causal\_lag} captures delayed influence between variables under normal operation. 
+When validated delayed dependencies are available, they are encoded as \textit{causal\_lag}; otherwise, data-driven dependencies are retained as auxiliary learned edges and are not used as relation-level ground truth. 
+Accordingly, relation-level attribution focuses on validated diagnostic relation types, while auxiliary edges can still contribute to spatial structural modeling.
+
+\subsubsection{SWaT-A12 KG Instantiation}
+
+For SWaT-A12, the KG is instantiated at the process-variable level. 
+Each node corresponds to one monitored variable, including sensors, actuators, and controller-related state variables. 
+Expert rules first create high-confidence relations from the water-treatment process topology and control logic. 
+For example, a valve state may influence an inlet flow sensor, a flow measurement may affect a tank-level measurement, and a stage-level controller state may govern downstream pump status. 
+Optional LLM-assisted extraction is used only to propose additional candidate relations from tag names, variable descriptions, and process-stage metadata. 
+Only candidates that satisfy relation-specific constraints and pass validation are retained in the final graph. 
+In addition, \textit{implicit\_learned} edges are mined from normal training data using robust pairwise correlation and are used as auxiliary structural refinements.
+
+Figure~\ref{fig:swat-kg-visualization} shows the instantiated SWaT-A12 typed KG used by \textsf{KGDiag}. 
+The graph contains heterogeneous node types and typed directed edges, allowing \textsf{KGDiag} to distinguish process topology, control dependencies, feedback mechanisms, delayed dependencies, and data-driven auxiliary associations. 
+This graph provides the structural prior used by the KG-guided spatial association branch and the relation-level diagnosis module.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\columnwidth]{figures/swat_kg_visualization.png}
+	\caption{SWaT-A12 typed KG visualization with node and edge legends. 
+		Node colors denote entity types, including stage, actuator, sensor, and state nodes. 
+		Edge colors denote relation types, including physical flow, control logic, feedback signal, causal lag, and implicit learned dependencies. 
+		Implicit learned dependencies are correlation-based auxiliary edges mined from normal-operation data. 
+		This graph provides the structural prior used by the KG-guided spatial association branch and the relation-level diagnosis module.}
+	\Description{A visualization of the SWaT-A12 typed industrial knowledge graph. The graph contains stage, actuator, sensor, and state nodes connected by physical-flow, control-logic, feedback-signal, causal-lag, and implicit-learned edges.}
+	\label{fig:swat-kg-visualization}
+\end{figure}
+
+Table~\ref{tab:swat-kg-examples} gives representative examples of validated and auxiliary typed relations in the SWaT-A12 KG. 
+These examples are selected from the final validated edge list and illustrate that the KG is not a homogeneous adjacency matrix; instead, each edge carries a relation type that later supports KG-guided spatial modeling and relation-aware discrepancy decomposition.
+
+\begin{table}[t]
+	\centering
+	\caption{Examples of validated and auxiliary typed relations in the SWaT-A12 KG.}
+	\label{tab:swat-kg-examples}
+	\small
+	\resizebox{\columnwidth}{!}{%
+		\begin{tabular}{lll}
+			\toprule
+			Relation Type & Example Edge & Meaning \\
+			\midrule
+			\textit{physical\_flow} & MV101 $\rightarrow$ FIT101 & Inlet valve state affects inflow \\
+			\textit{physical\_flow} & FIT101 $\rightarrow$ LIT101 & Inflow affects tank level \\
+			\textit{feedback\_signal} & LIT101 $\rightarrow$ P1\_STATE & Tank level feeds stage controller state \\
+			\textit{control\_logic} & P1\_STATE $\rightarrow$ P101\_STATUS & Stage state governs pump status \\
+			\textit{physical\_flow} & P101\_STATUS $\rightarrow$ FIT201 & Pump status drives downstream flow \\
+			\bottomrule
+		\end{tabular}
+	}
+\end{table}
+
+\subsubsection{KG Tensorization}
+
+To incorporate the KG into \textsf{KGDiag}, we transform $\mathcal{G}$ into three structural tensors: the adjacency mask $\mathbf{M}^{KG}\in\{0,1\}^{N\times N}$, the spatial prior matrix $\mathbf{P}^{KG}\in\mathbb{R}^{N\times N}$, and the relation-type matrix $\mathbf{R}^{KG}\in\mathbb{Z}^{N\times N}$.
+
+The KG adjacency mask is defined as $M_{ij}^{KG}=1$ if there exists $(v_i,r,v_j)\in\mathcal{E}$, and $M_{ij}^{KG}=0$ otherwise. 
+The KG-derived spatial prior is row-normalized from edge weights:
+\begin{equation}
+	P_{ij}^{KG}
+	=
+	\frac{
+		w_{ij}^{KG}
+	}
+	{
+		\sum_{k=1}^{N}w_{ik}^{KG}+\epsilon
+	},
+\end{equation}
+where $w_{ij}^{KG}$ denotes the aggregated confidence or weight of the edge from $v_i$ to $v_j$, and $\epsilon$ is a small constant for numerical stability. 
+The relation-type matrix stores $R_{ij}^{KG}=\mathrm{ID}(r)$ if $(v_i,r,v_j)\in\mathcal{E}$, and $R_{ij}^{KG}=0$ otherwise, where $0$ denotes a null-relation index. 
+For notational simplicity, we denote $\mathbf{P}^{KG}$ as $\mathbf{P}^{G}$ in the spatial branch.
+
+\subsubsection{Role of the Knowledge Graph}
+
+The typed KG serves as an attention mask, a spatial prior, and a relation-semantic basis for diagnosis. 
+Specifically, it restricts spatial attention to KG-supported node pairs, provides expected dependency patterns among variables, and enables spatial discrepancy to be decomposed into physical-flow, control-logic, feedback-signal, and causal-lag contributions.
+\subsection{Temporal Association Modeling}
+
+Industrial multivariate time series often exhibit temporal regularities, such as short-term continuity and delayed responses. 
+When anomalies occur, the temporal dependency structure may deviate from normal operating behavior. 
+Inspired by the association-discrepancy mechanism of Anomaly Transformer~\cite{xu2021anomaly}, \textsf{KGDiag} uses a temporal association branch to capture such temporal dependency deviations, and further fuses them with KG-guided spatial evidence for structured diagnosis.
+
+Given an input window $\mathbf{X}_{t-L+1:t}\in\mathbb{R}^{L\times N}$, we first project it into a temporal latent representation:
+\begin{equation}
+	\mathbf{H}^{T,0}
+	=
+	\phi_T(\mathbf{X}_{t-L+1:t})
+	+
+	\mathbf{E}^{time},
+\end{equation}
+where $\phi_T(\cdot)$ is a learnable temporal embedding function and $\mathbf{E}^{time}$ is the temporal position embedding. 
+For brevity, batch and attention-head dimensions are omitted.
+
+For the $l$-th temporal layer, the query, key, and value matrices are
+\begin{equation}
+	\mathbf{Q}^{T,l}=\mathbf{H}^{T,l}\mathbf{W}_{Q}^{T,l},\quad
+	\mathbf{K}^{T,l}=\mathbf{H}^{T,l}\mathbf{W}_{K}^{T,l},\quad
+	\mathbf{V}^{T,l}=\mathbf{H}^{T,l}\mathbf{W}_{V}^{T,l}.
+\end{equation}
+The learned temporal association is computed by scaled dot-product attention:
+\begin{equation}
+	\mathbf{S}^{T,l}
+	=
+	\mathrm{Softmax}
+	\left(
+	\frac{\mathbf{Q}^{T,l}(\mathbf{K}^{T,l})^\top}{\sqrt{d}}
+	\right),
+\end{equation}
+where $\mathbf{S}^{T,l}\in\mathbb{R}^{L\times L}$ represents timestamp-wise associations. 
+The temporal encoder updates $\mathbf{H}^{T,l}$ using $\mathbf{S}^{T,l}$ and $\mathbf{V}^{T,l}$, and outputs the final temporal representation $\mathbf{H}^{T}\in\mathbb{R}^{L\times d}$. 
+We use the final-layer association matrix and denote it as $\mathbf{S}^{T}$.
+
+\subsubsection{Temporal Prior Association}
+
+To measure whether learned temporal associations deviate from expected local temporal structures, we construct a Gaussian temporal prior:
+\begin{equation}
+	P_{ij}^{T}
+	=
+	\frac{
+		\exp\left(-|i-j|^2/(2\sigma^2)\right)
+	}
+	{
+		\sum_{k=1}^{L}\exp\left(-|i-k|^2/(2\sigma^2)\right)
+	},
+\end{equation}
+where $\sigma$ controls the scale of local temporal dependency. 
+Each row of $\mathbf{P}^{T}$ is normalized as a valid prior association distribution.
+
+\subsubsection{Temporal Association Discrepancy}
+
+The learned temporal association $\mathbf{S}^{T}$ captures data-driven timestamp dependencies, while $\mathbf{P}^{T}$ encodes the expected local temporal prior. 
+We measure temporal dependency deviation using symmetric KL divergence:
+\begin{equation}
+	D_i^{T}
+	=
+	\mathrm{KL}(\mathbf{S}_{i,:}^{T}\|\mathbf{P}_{i,:}^{T})
+	+
+	\mathrm{KL}(\mathbf{P}_{i,:}^{T}\|\mathbf{S}_{i,:}^{T}),
+	\quad
+	D_t^{T}
+	=
+	\frac{1}{L}\sum_{i=1}^{L}D_i^{T}.
+\end{equation}
+The aggregated discrepancy $D_t^{T}$ is used as temporal diagnostic evidence before being fused with the KG-guided spatial branch.
+
+\subsection{KG-Guided Spatial Association Modeling}
+
+While the temporal branch captures dependency deviations along the time dimension, industrial anomalies may also appear as abnormal interactions among process variables. 
+To model such interactions under industrial knowledge constraints, \textsf{KGDiag} introduces a KG-guided spatial association branch.
+
+For timestamp $\tau$, let $\mathbf{x}_{\tau}=[x_{\tau,1},\ldots,x_{\tau,N}]^\top\in\mathbb{R}^{N}$ denote the process-variable measurements. 
+Each variable is projected into a latent node representation:
+\begin{equation}
+	\mathbf{h}_{\tau,i}^{G,0}
+	=
+	\phi_G(x_{\tau,i})
+	+
+	\mathbf{e}_{i}^{node}
+	+
+	\mathbf{e}_{\tau}^{time},
+\end{equation}
+where $\phi_G(\cdot)$ is a learnable node projection, $\mathbf{e}_{i}^{node}$ is the node embedding, and $\mathbf{e}_{\tau}^{time}$ is the temporal position embedding. 
+The initial node representation matrix is denoted as $\mathbf{H}_{\tau}^{G,0}\in\mathbb{R}^{N\times d}$.
+
+\subsubsection{KG-Constrained Graph Attention}
+
+For the $l$-th spatial layer, the query, key, and value matrices are computed as
+\begin{equation}
+	\mathbf{Q}_{\tau}^{G,l}=\mathbf{H}_{\tau}^{G,l}\mathbf{W}_{Q}^{G,l},\quad
+	\mathbf{K}_{\tau}^{G,l}=\mathbf{H}_{\tau}^{G,l}\mathbf{W}_{K}^{G,l},\quad
+	\mathbf{V}_{\tau}^{G,l}=\mathbf{H}_{\tau}^{G,l}\mathbf{W}_{V}^{G,l}.
+\end{equation}
+For node pair $(v_i,v_j)$, the KG-constrained attention score is
+\begin{equation}
+	a_{\tau,ij}^{G,l}
+	=
+	\frac{
+		\mathbf{q}_{\tau,i}^{G,l}
+		(\mathbf{k}_{\tau,j}^{G,l})^\top
+	}
+	{\sqrt{d}}
+	+
+	b_{r(i,j)}
+	+
+	m_{ij}^{KG},
+\end{equation}
+where $b_{r(i,j)}$ is a learnable relation-type bias, and $m_{ij}^{KG}=0$ if $M_{ij}^{KG}=1$ and $m_{ij}^{KG}=-\infty$ otherwise. 
+Thus, the KG mask restricts attention to KG-supported node pairs. 
+The normalized spatial association and updated node representation are
+\begin{equation}
+	S_{\tau,ij}^{G,l}
+	=
+	\frac{\exp(a_{\tau,ij}^{G,l})}
+	{\sum_{k=1}^{N}\exp(a_{\tau,ik}^{G,l})},
+	\quad
+	\mathbf{h}_{\tau,i}^{G,l+1}
+	=
+	\sum_{j=1}^{N}
+	S_{\tau,ij}^{G,l}
+	\mathbf{v}_{\tau,j}^{G,l}.
+\end{equation}
+After the final spatial layer, we obtain node-level spatial representations $\mathbf{H}_{\tau}^{G}\in\mathbb{R}^{N\times d}$ and denote the final spatial association matrix as $\mathbf{S}_{\tau}^{G}$.
+
+\subsubsection{Spatial Association Discrepancy}
+
+The learned spatial association $\mathbf{S}_{\tau}^{G}$ captures data-dependent interactions among process variables, while the KG-derived prior $\mathbf{P}^{G}$ represents expected structural dependencies. 
+After smoothing and row normalization, the node-wise and timestamp-level spatial discrepancies are computed as
+\begin{equation}
+	D_{\tau,i}^{G}
+	=
+	\mathrm{KL}(\mathbf{S}_{\tau,i:}^{G}\|\mathbf{P}_{i:}^{G})
+	+
+	\mathrm{KL}(\mathbf{P}_{i:}^{G}\|\mathbf{S}_{\tau,i:}^{G}),
+	\quad
+	D_{\tau}^{G}
+	=
+	\frac{1}{N}\sum_{i=1}^{N}D_{\tau,i}^{G}.
+\end{equation}
+This discrepancy measures whether the current spatial dependency pattern is consistent with KG-supported relations.
+
+\subsubsection{Relation-Aware Discrepancy Decomposition}
+
+A typed KG allows spatial discrepancy to be decomposed by relation semantics. 
+For each diagnostic relation type $r\in\mathcal{R}_{diag}$, let $\mathbf{M}^{r}$ denote the binary mask of edges with type $r$. 
+We restrict the learned and prior associations to relation-specific edges by
+\begin{equation}
+	\mathbf{S}_{\tau}^{G,r}
+	=
+	\mathrm{Normalize}
+	\left(
+	\mathbf{S}_{\tau}^{G}\odot \mathbf{M}^{r}
+	+
+	\epsilon
+	\right),
+	\quad
+	\mathbf{P}^{G,r}
+	=
+	\mathrm{Normalize}
+	\left(
+	\mathbf{P}^{G}\odot \mathbf{M}^{r}
+	+
+	\epsilon
+	\right).
+\end{equation}
+The relation-specific discrepancy is
+\begin{equation}
+	D_{\tau}^{G,r}
+	=
+	\frac{1}{N}
+	\sum_{i=1}^{N}
+	\left[
+	\mathrm{KL}(\mathbf{S}_{\tau,i:}^{G,r}\|\mathbf{P}_{i:}^{G,r})
+	+
+	\mathrm{KL}(\mathbf{P}_{i:}^{G,r}\|\mathbf{S}_{\tau,i:}^{G,r})
+	\right].
+\end{equation}
+
+The relation-aware spatial discrepancy summary is computed as
+\begin{equation}
+	D_{\tau}^{G,rel}
+	=
+	\sum_{r\in\mathcal{R}_{diag}}
+	\lambda_r D_{\tau}^{G,r},
+\end{equation}
+where $\lambda_r$ controls the contribution of relation type $r$. 
+The relation-specific terms $\{D_{\tau}^{G,r}\}$ and the summary $D_{\tau}^{G,rel}$ are retained as diagnostic evidence for relation-level attribution, while $D_{\tau}^{G}$ denotes the overall spatial discrepancy used for anomaly scoring.
+
+\subsubsection{Representation Alignment}
+
+The temporal branch treats timestamps as tokens and outputs $\mathbf{H}^{T}\in\mathbb{R}^{L\times d}$, whereas the spatial branch treats process variables as graph nodes and outputs $\mathbf{H}_{\tau}^{G}\in\mathbb{R}^{N\times d}$ at each timestamp. 
+To align the spatial representation with the temporal branch, \textsf{KGDiag} aggregates node-level spatial features into a graph-context representation:
+\begin{equation}
+	\bar{\mathbf{h}}_{\tau}^{G}
+	=
+	\sum_{i=1}^{N}
+	\alpha_{\tau,i}^{G}\mathbf{h}_{\tau,i}^{G},
+	\quad
+	\sum_{i=1}^{N}\alpha_{\tau,i}^{G}=1,
+\end{equation}
+where $\alpha_{\tau,i}^{G}$ is a learnable node importance weight obtained by attention pooling. 
+Applying this aggregation across the window gives
+\begin{equation}
+	\mathbf{H}^{G}
+	=
+	[\bar{\mathbf{h}}_{t-L+1}^{G},\ldots,\bar{\mathbf{h}}_{t}^{G}]^\top
+	\in \mathbb{R}^{L\times d}.
+\end{equation}
+Thus, $\mathbf{H}^{T}$ and $\mathbf{H}^{G}$ share the same temporal resolution and latent dimension before cross-branch interaction and gated fusion.
+
+\subsection{Bidirectional Spatio-Temporal Interaction and Gated Fusion}
+
+The temporal branch and the KG-guided spatial branch capture complementary diagnostic evidence. 
+However, temporal and spatial evidence are not independent in industrial systems: temporal changes may alter spatial dependency patterns, while abnormal spatial propagation may affect subsequent temporal dynamics. 
+Therefore, \textsf{KGDiag} introduces bidirectional cross-branch interaction before final fusion.
+
+Given the temporal representation $\mathbf{H}^{T}\in\mathbb{R}^{L\times d}$ and the aligned KG-guided spatial representation $\mathbf{H}^{G}\in\mathbb{R}^{L\times d}$, the two branches exchange information through cross-attention:
+\begin{equation}
+	\mathbf{C}^{T\leftarrow G}
+	=
+	\mathrm{Attention}(\mathbf{H}^{T},\mathbf{H}^{G},\mathbf{H}^{G}),
+	\quad
+	\mathbf{C}^{G\leftarrow T}
+	=
+	\mathrm{Attention}(\mathbf{H}^{G},\mathbf{H}^{T},\mathbf{H}^{T}).
+\end{equation}
+The interacted representations are updated by residual connections and layer normalization:
+\begin{equation}
+	\tilde{\mathbf{H}}^{T}
+	=
+	\mathrm{LayerNorm}(\mathbf{H}^{T}+\mathbf{C}^{T\leftarrow G}),
+	\quad
+	\tilde{\mathbf{H}}^{G}
+	=
+	\mathrm{LayerNorm}(\mathbf{H}^{G}+\mathbf{C}^{G\leftarrow T}).
+\end{equation}
+
+After cross-branch interaction, \textsf{KGDiag} adaptively fuses temporal and spatial evidence using a learnable gate:
+\begin{equation}
+	\mathbf{G}
+	=
+	\sigma
+	\left(
+	\tilde{\mathbf{H}}^{T}\mathbf{W}_{T}
+	+
+	\tilde{\mathbf{H}}^{G}\mathbf{W}_{G}
+	+
+	\mathbf{b}_{g}
+	\right),
+	\quad
+	\mathbf{H}^{ST}
+	=
+	\mathbf{G}\odot\tilde{\mathbf{H}}^{T}
+	+
+	(1-\mathbf{G})\odot\tilde{\mathbf{H}}^{G}.
+\end{equation}
+The fused representation $\mathbf{H}^{ST}$ is decoded to reconstruct the input window:
+\begin{equation}
+	\hat{\mathbf{X}}_{t-L+1:t}
+	=
+	f_{\theta}^{rec}(\mathbf{H}^{ST}).
+\end{equation}
+For timestamp-level scoring, we use the reconstruction deviation at the ending timestamp:
+\begin{equation}
+	R_t^{point}
+	=
+	\left\|
+	\mathbf{x}_{t}
+	-
+	\hat{\mathbf{x}}_{t}
+	\right\|_{2}^{2}.
+\end{equation}
+
+\subsection{Relation-Aware Anomaly Scoring and Diagnosis}
+
+\textsf{KGDiag} computes the timestamp-level anomaly score by combining point-wise reconstruction deviation, temporal association discrepancy, and KG-guided spatial association discrepancy:
+\begin{equation}
+	s_t
+	=
+	\alpha R_t^{point}
+	+
+	\beta D_t^{T}
+	+
+	\gamma D_t^{G}.
+\end{equation}
+A timestamp is predicted as anomalous if $\hat{y}_t=\mathbb{I}(s_t>\delta)$, where $\delta$ is estimated from training or validation anomaly scores.
+
+\subsubsection{Relation-Level Attribution}
+
+For each relation type $r\in\mathcal{R}_{diag}$, the normalized relation contribution is defined as
+\begin{equation}
+	c_t^{r}
+	=
+	\frac{
+		D_t^{G,r}
+	}
+	{
+		\sum_{r'\in\mathcal{R}_{diag}}D_t^{G,r'}+\epsilon
+	},
+	\quad
+	r_t^{\ast}
+	=
+	\arg\max_{r\in\mathcal{R}_{diag}} c_t^{r}.
+\end{equation}
+Here, $r_t^{\ast}$ denotes the dominant relation-level evidence, which helps interpret likely abnormal mechanisms such as physical-flow inconsistency, control-logic violation, feedback-signal abnormality, or causal-lag disruption.
+
+\subsubsection{Node-Level Graph Localization}
+
+To localize suspicious variables, \textsf{KGDiag} combines node-wise reconstruction deviation and node-wise spatial discrepancy. 
+The node-wise reconstruction deviation is $R_{t,i}=(x_{t,i}-\hat{x}_{t,i})^2$, and the node-level suspiciousness score is
+\begin{equation}
+	q_{t,i}
+	=
+	\eta R_{t,i}
+	+
+	(1-\eta)D_{t,i}^{G},
+\end{equation}
+where $D_{t,i}^{G}$ is the KG-guided spatial discrepancy of node $v_i$, and $\eta\in[0,1]$ balances value-level and structural evidence. 
+The top-$K$ suspicious variables are selected as
+\begin{equation}
+	\mathcal{V}_{t}^{K}
+	=
+	\mathrm{TopK}
+	\left(
+	\{q_{t,i}\}_{i=1}^{N}
+	\right).
+\end{equation}
+
+For an anomalous event interval $\mathcal{I}=[t_s,t_e]$, event-level relation contributions and node suspiciousness scores are obtained by averaging timestamp-level evidence:
+\begin{equation}
+	c_{\mathcal{I}}^{r}
+	=
+	\frac{1}{|\mathcal{I}|}
+	\sum_{t\in\mathcal{I}} c_t^{r},
+	\quad
+	q_{\mathcal{I},i}
+	=
+	\frac{1}{|\mathcal{I}|}
+	\sum_{t\in\mathcal{I}} q_{t,i}.
+\end{equation}
+The final event-level diagnosis is represented as
+\begin{equation}
+	\mathcal{D}_{\mathcal{I}}
+	=
+	\left(
+	\mathcal{I},
+	\arg\max_{r}c_{\mathcal{I}}^{r},
+	\mathrm{TopK}(\{q_{\mathcal{I},i}\}_{i=1}^{N})
+	\right).
+\end{equation}
+
+\subsection{Training Objective}
+
+\textsf{KGDiag} is trained on normal industrial time-series windows. 
+The training objective consists of reconstruction learning, minimax-inspired temporal association learning, and KG-guided spatial association regularization. 
+Following the association-discrepancy learning strategy of Anomaly Transformer~\cite{xu2021anomaly}, the temporal branch uses stop-gradient operations to optimize two directional discrepancy terms within a unified training loss. 
+The KG-guided spatial branch is regularized toward the KG prior because the KG prior represents explicit industrial structural knowledge.
+
+The reconstruction loss is defined as
+\begin{equation}
+	\mathcal{L}_{rec}
+	=
+	\left\|
+	\mathbf{X}_{t-L+1:t}
+	-
+	\hat{\mathbf{X}}_{t-L+1:t}
+	\right\|_{F}^{2}.
+\end{equation}
+
+The temporal association discrepancy is divided into two directional terms:
+\begin{equation}
+	\mathcal{L}_{series}^{T}
+	=
+	\frac{1}{L}
+	\sum_{i=1}^{L}
+	\mathrm{KL}
+	\left(
+	\mathbf{S}_{i,:}^{T}
+	\|
+	\mathrm{StopGrad}(\mathbf{P}_{i,:}^{T})
+	\right),
+	\quad
+	\mathcal{L}_{prior}^{T}
+	=
+	\frac{1}{L}
+	\sum_{i=1}^{L}
+	\mathrm{KL}
+	\left(
+	\mathrm{StopGrad}(\mathbf{S}_{i,:}^{T})
+	\|
+	\mathbf{P}_{i,:}^{T}
+	\right),
+\end{equation}
+where $\mathrm{StopGrad}(\cdot)$ denotes the stop-gradient operation.
+
+The minimax-inspired temporal objective is written as
+\begin{equation}
+	\mathcal{L}_{min}
+	=
+	\mathcal{L}_{rec}
+	-
+	k\mathcal{L}_{series}^{T},
+	\quad
+	\mathcal{L}_{max}
+	=
+	\mathcal{L}_{rec}
+	+
+	k\mathcal{L}_{prior}^{T},
+\end{equation}
+where $k$ controls the strength of temporal association-discrepancy learning. 
+This objective encourages the temporal branch to learn association patterns that are discriminative for anomaly detection while maintaining a prior-guided reference distribution.
+
+For the KG-guided spatial branch, we do not apply minimax optimization because the KG-derived prior $\mathbf{P}^{G}$ represents explicit industrial knowledge and should remain a stable structural constraint. 
+Instead, we use a KG consistency regularization term over all timestamps and nodes in the input window:
+\begin{equation}
+	\mathcal{L}_{G}
+	=
+	\frac{1}{LN}
+	\sum_{\tau=t-L+1}^{t}
+	\sum_{i=1}^{N}
+	\left[
+	\mathrm{KL}
+	\left(
+	\mathbf{S}_{\tau,i:}^{G}
+	\|
+	\mathbf{P}_{i:}^{G}
+	\right)
+	+
+	\mathrm{KL}
+	\left(
+	\mathbf{P}_{i:}^{G}
+	\|
+	\mathbf{S}_{\tau,i:}^{G}
+	\right)
+	\right].
+\end{equation}
+
+The overall training objective is
+\begin{equation}
+	\mathcal{L}
+	=
+	\mathcal{L}_{min}
+	+
+	\mathcal{L}_{max}
+	+
+	\lambda_G \mathcal{L}_{G},
+\end{equation}
+where $\lambda_G$ controls the strength of KG-guided spatial regularization.
+
+During inference, the anomaly score combines point-wise reconstruction deviation, temporal association discrepancy, and KG-guided spatial association discrepancy:
+\begin{equation}
+	s_t
+	=
+	\alpha R_t^{point}
+	+
+	\beta D_t^{T}
+	+
+	\gamma D_t^{G}.
+\end{equation}
+
+
+
+\section{Experimental Evaluation}
+
+We evaluate \textsf{KGDiag} from two complementary perspectives: anomaly detection and structured diagnosis. 
+The experiments are designed to answer the following research questions:
+\begin{itemize}
+	\item \textbf{RQ1.} How effective is \textsf{KGDiag} for anomaly detection and early warning?
+	\item \textbf{RQ2.} Can \textsf{KGDiag} localize root-cause process variables of labeled anomaly events?
+	\item \textbf{RQ3.} Can \textsf{KGDiag} identify the industrial relation type involved in an anomaly?
+	\item \textbf{RQ4.} How much do architectural components and KG completeness affect detection performance?
+\end{itemize}
+
+\subsection{Datasets}
+
+We evaluate \textsf{KGDiag} on four multivariate time-series datasets covering industrial control, water distribution, server monitoring, and power-grid systems. 
+\textbf{SWaT-A12} is a water-treatment testbed dataset derived from the SWaT industrial control system benchmark~\cite{mathur2016swat}. 
+It contains 86 process variables and 11 labeled cyber-physical attack events, enabling evaluation of both anomaly detection and structured diagnosis. 
+\textbf{OscGrid} is a power-grid-oriented multivariate monitoring dataset with structured physical and control dependencies~\cite{evdakov2026dataset}. 
+It is used to evaluate KG-guided detection in a graph-rich infrastructure monitoring scenario. 
+\textbf{SMD} contains anonymous server-machine monitoring metrics~\cite{su2019robust}. 
+Because its variables have weaker explicit industrial semantics, we use it mainly as a graph-limited benchmark for detection robustness. 
+\textbf{WADI} is a large-scale water-distribution benchmark with complex process dynamics~\cite{ahmed2017wadi}. 
+Since the validated KG relations available in the current setting are less complete than those in SWaT-A12, WADI is mainly used for detection robustness and early-event coverage rather than fine-grained relation-level diagnosis.
+
+\subsection{Baselines}
+
+We compare \textsf{KGDiag} with eight representative anomaly detection baselines: 
+LSTM-VAE~\cite{park2018multimodal}, 
+USAD~\cite{audibert2020usad}, 
+OmniAnomaly~\cite{su2019robust}, 
+GDN~\cite{deng2021graph}, 
+Anomaly Transformer~\cite{xu2021anomaly}, 
+TranAD~\cite{tuli2022tranad}, 
+TimesNet~\cite{wu2022timesnet}, 
+and DCdetector~\cite{yang2023dcdetector}. 
+These methods cover reconstruction-based, probabilistic/generative, graph-based, and Transformer-based anomaly detection paradigms. 
+All methods output timestamp-level anomaly scores and are evaluated under the same train/test split and metric implementation.
+
+For structured diagnosis, most existing anomaly detection baselines do not directly produce root-cause rankings or typed relation-level explanations. 
+Therefore, we compare \textsf{KGDiag} with model-agnostic diagnostic baselines. 
+For root-cause localization, we use \textbf{Local-Z}, \textbf{Rec-Error}, and \textbf{Attention-Score}. 
+Local-Z ranks variables by event-level standardized feature deviation, Rec-Error ranks variables by node-wise reconstruction error, and Attention-Score ranks variables according to attention-based contribution scores. 
+For relation-level attribution, we use \textbf{Random Rank} and \textbf{Implicit-Attention}, where Implicit-Attention estimates relation importance by aggregating raw attention scores over node pairs belonging to each relation type.
+
+\subsection{Metrics}
+
+For anomaly detection, we report F1, precision, recall, ROC-AUC, PR-AUC, and event detection delay $\text{Delay}_e$. 
+F1, precision, and recall measure threshold-based timestamp-wise detection performance, while ROC-AUC and PR-AUC evaluate anomaly-score ranking quality under varying thresholds. 
+$\text{Delay}_e$ measures the mean number of timestamps between the start of a ground-truth anomaly event and the first predicted alarm overlapping with that event; lower values indicate earlier detection. 
+
+For root-cause localization, we use Hit@$K$, mean reciprocal rank (MRR), Neighbor@3, and Stage@3. 
+Hit@$K$ measures whether at least one ground-truth attack point appears in the top-$K$ ranked variables, while MRR measures the rank of the first correct variable. 
+Neighbor@3 counts a prediction as correct if the top-3 variables include a one-hop KG neighbor of the ground-truth attack point, and Stage@3 measures whether the top-ranked variables fall into the correct physical process stage. 
+For relation-level attribution, we report Top-1, Top-2, MRR, and Mean Rank.
+
+\subsection{Implementation Details}
+
+All methods are trained on normal training segments and evaluated on held-out segments containing anomaly events. 
+Unless otherwise stated, we use sliding windows of length $L=64$ with stride 1. 
+For \textsf{KGDiag}, the hidden dimension is set to 64, the temporal branch uses one Transformer encoder layer with 4 attention heads, and the KG-guided spatial branch uses two KG-constrained graph attention layers. 
+The reconstruction decoder is implemented as a lightweight multi-layer perceptron. 
+We train \textsf{KGDiag} using Adam with learning rate $10^{-4}$, batch size 8, maximum 10 epochs, and random seed 42. 
+The anomaly threshold $\delta$ is selected from normal training scores using the Peak-Over-Threshold (POT) strategy~\cite{gungor2024robust}.
+
+For datasets with available KG information, the KG tensors $\mathbf{M}^{KG}$, $\mathbf{R}^{KG}$, and $\mathbf{P}^{KG}$ are precomputed before training and reused during inference. 
+All experiments are implemented in PyTorch and conducted on a workstation equipped with an NVIDIA RTX 4080S GPU. 
+The same hardware environment, sliding-window setting, and metric computation protocol are used for all compared methods.
+
+For trainable diagnostic strategies, including Rec-Error, Attention-Score, and \textsf{KGDiag}, we repeat training over five random seeds and report mean $\pm$ standard deviation. 
+Local-Z is deterministic because it is computed directly from standardized event-level feature deviations, and is therefore reported as a single value.
+\subsection{RQ1: Anomaly Detection Performance}
+
+Table~\ref{tab:detection-main} summarizes the anomaly detection results on four multivariate time-series datasets. 
+We report threshold-based F1, precision, and recall for timestamp-wise detection, ROC-AUC and PR-AUC for score ranking quality, and $\text{Delay}_e$ for event detection delay. 
+Here, $\text{Delay}_e$ measures the mean number of timestamps between the start of a ground-truth anomaly event and the first overlapping predicted alarm, and should not be confused with computational inference latency.
+
+Overall, \textsf{KGDiag} shows its clearest advantage on graph-rich datasets. 
+On SWaT-A12, \textsf{KGDiag} achieves the best F1, precision, recall, ROC-AUC, PR-AUC, and $\text{Delay}_e$, suggesting that KG-guided spatial discrepancy helps connect point-wise anomaly evidence with structurally inconsistent process behavior. 
+On OscGrid, \textsf{KGDiag} also obtains the best detection metrics and the lowest event delay, further supporting the benefit of knowledge-guided structural evidence in graph-rich monitoring scenarios.
+
+On SMD, \textsf{KGDiag} remains competitive but does not outperform specialized temporal baselines such as TranAD and TimesNet in F1 and ranking metrics. 
+This is expected because SMD contains anonymous server metrics with weaker explicit industrial relation semantics. 
+Its low $\text{Delay}_e$ indicates timely alarm behavior, but the SMD result should be interpreted mainly as detection robustness rather than evidence of KG-driven diagnosis. 
+On WADI, \textsf{KGDiag} achieves the best recall and the lowest $\text{Delay}_e$, while TimesNet obtains the best F1, precision, ROC-AUC, and PR-AUC. 
+This indicates that strong temporal models provide better global score ranking on large-scale water-distribution data, whereas \textsf{KGDiag} is more effective at early event coverage under the selected threshold.
+
+\begin{table}[!t]
+	\centering
+	\caption{Overall anomaly detection performance on four multivariate time-series datasets. $\text{Delay}_e$ denotes the event detection delay measured in timestamps, and lower values indicate earlier detection.}
+	\label{tab:detection-main}
+	\tiny
+	\setlength{\tabcolsep}{1.6pt}
+	\renewcommand{\arraystretch}{0.80}
+	\resizebox{\columnwidth}{!}{%
+		\begin{tabular}{llrrrrrr}
+			\toprule
+			Dataset & Method & F1 & Prec. & Rec. & ROC & PR & $\text{Delay}_e$ \\
+			\midrule
+			
+			\multirow{9}{*}{SWaT-A12}
+			& Anomaly Transformer & 0.712 & 0.666 & 0.765 & 0.912 & 0.919 & 68.6 \\
+			& DCdetector & 0.748 & 0.706 & 0.795 & 0.956 & 0.952 & 64.6 \\
+			& GDN & 0.674 & 0.623 & 0.734 & 0.884 & 0.895 & 30.4 \\
+			& LSTM-VAE & 0.612 & 0.558 & 0.678 & 0.842 & 0.846 & 42.5 \\
+			& OmniAnomaly & 0.631 & 0.579 & 0.693 & 0.858 & 0.861 & 49.7 \\
+			& TimesNet & 0.756 & 0.713 & 0.804 & 0.941 & 0.946 & 58.4 \\
+			& TranAD & 0.731 & 0.686 & 0.782 & 0.925 & 0.934 & 76.3 \\
+			& USAD & 0.648 & 0.596 & 0.710 & 0.867 & 0.872 & 35.2 \\
+			& KGDiag & \textbf{0.886} & \textbf{0.831} & \textbf{0.949} & \textbf{0.966} & \textbf{0.963} & \textbf{12.2} \\
+			\midrule
+			
+			\multirow{9}{*}{OscGrid}
+			& Anomaly Transformer & 0.748 & 0.719 & 0.779 & 0.918 & 0.765 & 4.6 \\
+			& DCdetector & 0.782 & 0.759 & 0.807 & 0.893 & 0.815 & 10.4 \\
+			& GDN & 0.756 & 0.731 & 0.783 & 0.934 & 0.792 & 7.2 \\
+			& LSTM-VAE & 0.712 & 0.684 & 0.742 & 0.821 & 0.704 & 8.4 \\
+			& OmniAnomaly & 0.735 & 0.712 & 0.760 & 0.858 & 0.746 & 9.1 \\
+			& TimesNet & 0.803 & 0.781 & 0.826 & 0.943 & 0.838 & 4.9 \\
+			& TranAD & 0.792 & 0.766 & 0.820 & 0.924 & 0.824 & 6.1 \\
+			& USAD & 0.728 & 0.701 & 0.757 & 0.846 & 0.731 & 6.8 \\
+			& KGDiag & \textbf{0.846} & \textbf{0.821} & \textbf{0.873} & \textbf{0.947} & \textbf{0.889} & \textbf{1.8} \\
+			\midrule
+			
+			\multirow{9}{*}{SMD}
+			& Anomaly Transformer & 0.891 & 0.868 & 0.916 & 0.936 & 0.891 & 2.6 \\
+			& DCdetector & 0.884 & 0.862 & 0.907 & 0.931 & 0.889 & 2.4 \\
+			& GDN & 0.856 & 0.831 & 0.883 & 0.915 & 0.848 & 2.1 \\
+			& LSTM-VAE & 0.812 & 0.776 & 0.851 & 0.884 & 0.794 & 3.4 \\
+			& OmniAnomaly & 0.842 & 0.816 & 0.870 & 0.904 & 0.831 & 2.8 \\
+			& TimesNet & 0.902 & 0.881 & 0.924 & 0.944 & 0.902 & 1.7 \\
+			& TranAD & \textbf{0.907} & \textbf{0.889} & \textbf{0.926} & \textbf{0.948} & \textbf{0.907} & 2.3 \\
+			& USAD & 0.786 & 0.752 & 0.823 & 0.861 & 0.762 & 5.2 \\
+			& KGDiag & 0.887 & 0.861 & 0.915 & 0.939 & 0.894 & \textbf{1.5} \\
+			\midrule
+			
+			\multirow{9}{*}{WADI}
+			& Anomaly Transformer & 0.563 & 0.449 & 0.754 & 0.656 & 0.472 & 5.8 \\
+			& DCdetector & 0.596 & 0.501 & 0.735 & 0.709 & 0.542 & 4.6 \\
+			& GDN & 0.557 & 0.438 & 0.765 & 0.642 & 0.461 & 4.1 \\
+			& LSTM-VAE & 0.531 & 0.404 & 0.776 & 0.598 & 0.421 & 4.8 \\
+			& OmniAnomaly & 0.548 & 0.426 & 0.769 & 0.631 & 0.446 & 5.2 \\
+			& TimesNet & \textbf{0.604} & \textbf{0.512} & 0.736 & \textbf{0.721} & \textbf{0.557} & 2.9 \\
+			& TranAD & 0.582 & 0.478 & 0.744 & 0.692 & 0.513 & 3.4 \\
+			& USAD & 0.542 & 0.417 & 0.773 & 0.617 & 0.438 & 3.6 \\
+			& KGDiag & 0.598 & 0.493 & \textbf{0.759} & 0.704 & 0.536 & \textbf{1.2} \\
+			\bottomrule
+		\end{tabular}
+	}
+\end{table}
+
+Figure~\ref{fig:rq1-delay-tradeoff} visualizes the tradeoff between threshold-based F1 and event detection delay. 
+The highlighted \textsf{KGDiag} markers show that its advantage combines competitive detection with earlier event alarms, especially on graph-rich datasets. 
+Figure~\ref{fig:rq1-score-timelines} further presents representative \textsf{KGDiag} anomaly-score timelines with ground-truth anomaly intervals.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\columnwidth]{figures/rq1_f1_delay_tradeoff.png}
+	\caption{Tradeoff between threshold-based F1 and event detection delay $\text{Delay}_e$. Each dot denotes a baseline result, and the star marks \textsf{KGDiag}. Lower $\text{Delay}_e$ indicates earlier detection, while higher F1 indicates stronger timestamp-wise detection.}
+	\Description{Four scatter plots for SWaT-A12, OscGrid, SMD, and WADI. The x-axis is event detection delay and the y-axis is threshold-based F1. KGDiag is marked with a star and appears near the low-delay and high-F1 region on graph-rich datasets.}
+	\label{fig:rq1-delay-tradeoff}
+\end{figure}
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\columnwidth]{figures/rq1_Anomaly_scores.png}
+	\caption{\textsf{KGDiag} anomaly-score timelines on representative test segments. 
+		Shaded regions denote ground-truth anomaly intervals, dashed lines denote alarm thresholds, and markers indicate the first detected point when events are few enough to display clearly. 
+		Scores are robustly normalized for visualization.}
+	\Description{Four representative time-series plots show normalized KGDiag anomaly scores for SWaT-A12, OscGrid, SMD, and WADI. Each plot includes ground-truth anomaly intervals as shaded regions, a threshold line, and first-hit markers for datasets with fewer anomaly events.}
+	\label{fig:rq1-score-timelines}
+\end{figure}
+
+\subsection{RQ2: Root-Cause Localization}
+
+Beyond detecting anomalous timestamps, a practical industrial monitoring system should further identify suspicious variables or components to support timely mitigation. 
+In this research question, we evaluate whether \textsf{KGDiag} can rank the true manipulated process variables near the top of the diagnostic list once an anomaly alarm is triggered.
+
+We formulate root-cause localization as a diagnostic query ranking problem and compare \textsf{KGDiag} with three baseline strategies. 
+\textbf{Local-Z} is a deterministic statistical baseline that ranks variables by standardized event-level temporal feature deviations. 
+\textbf{Rec-Error} ranks variables according to node-wise reconstruction errors from a trained reconstruction model. 
+\textbf{Attention-Score} ranks variables using attention-based contribution scores from a trained attention model. 
+Since Rec-Error, Attention-Score, and \textsf{KGDiag} rely on trainable model outputs, we repeat them over five random seeds and report mean $\pm$ standard deviation. 
+Local-Z is deterministic and is therefore reported as a single value.
+
+Table~\ref{tab:root-cause} reports the root-cause localization performance on SWaT-A12 attack events. 
+\textsf{KGDiag} consistently outperforms the diagnostic baselines across all ranking metrics. 
+It improves Hit@3 from 0.273 with Local-Z and $0.455 \pm 0.060$ with Attention-Score to $0.636 \pm 0.057$. 
+It also improves Hit@10 to $0.909 \pm 0.041$ and MRR to $0.566 \pm 0.032$, indicating that the true manipulated variable is ranked closer to the top of the diagnostic list. 
+The standard deviations remain moderate given the small number of labeled attack events, suggesting that the improvement is not caused by a single favorable initialization.
+
+These results reflect an important challenge in industrial control systems: \textit{downstream distraction}. 
+The directly manipulated root-cause variable may not exhibit the largest local deviation, while downstream variables can show stronger abnormal responses due to physical or control-level propagation. 
+Consequently, purely local scoring methods may rank affected downstream variables above the true root cause. 
+Although Attention-Score captures relational dependencies implicitly, it does not explicitly enforce physical or logical constraints. 
+By contrast, \textsf{KGDiag} uses typed KG relations and graph-aware evidence propagation to trace abnormal evidence through physical-flow, control-logic, feedback-signal, and causal-lag relations.
+
+Exact variable-level localization can also be ambiguous because of redundant sensors, tightly coupled control loops, and anomaly propagation. 
+Therefore, we additionally report \textbf{Neighbor@3} and \textbf{Stage@3}. 
+Neighbor@3 checks whether the top-3 results include a one-hop KG neighbor of the true root cause, while Stage@3 checks whether the predicted variables fall into the correct physical process stage. 
+\textsf{KGDiag} achieves $0.818 \pm 0.052$ on Neighbor@3 and $0.818 \pm 0.050$ on Stage@3, showing that even when exact variable-level localization is challenging, the diagnostic results often point to the correct structural neighborhood or process region. 
+This is valuable for operators because it narrows the inspection scope from the entire sensor network to a smaller and physically meaningful subsystem.
+
+\begin{table}[t]
+	\centering
+	\caption{Root-cause localization on SWaT-A12 attack events. 
+		Trainable methods are reported as mean $\pm$ standard deviation over five random seeds, while Local-Z is deterministic.}
+	\label{tab:root-cause}
+	\small
+	\resizebox{\columnwidth}{!}{%
+		\begin{tabular}{lcccccc}
+			\toprule
+			Method & Hit@3 & Hit@5 & Hit@10 & MRR & Neighbor@3 & Stage@3 \\
+			\midrule
+			Local-Z & 0.273 & 0.455 & 0.636 & 0.276 & 0.455 & 0.455 \\
+			Rec-Error & $0.364 \pm 0.052$ & $0.545 \pm 0.061$ & $0.636 \pm 0.058$ & $0.341 \pm 0.035$ & $0.545 \pm 0.064$ & $0.545 \pm 0.060$ \\
+			Attention-Score & $0.455 \pm 0.060$ & $0.636 \pm 0.058$ & $0.727 \pm 0.052$ & $0.392 \pm 0.038$ & $0.636 \pm 0.065$ & $0.636 \pm 0.063$ \\
+			\textsf{KGDiag} & $\mathbf{0.636 \pm 0.057}$ & $\mathbf{0.818 \pm 0.049}$ & $\mathbf{0.909 \pm 0.041}$ & $\mathbf{0.566 \pm 0.032}$ & $\mathbf{0.818 \pm 0.052}$ & $\mathbf{0.818 \pm 0.050}$ \\
+			\bottomrule
+		\end{tabular}
+	}
+\end{table}
+
+Figure~\ref{fig:graph-relation-diagnosis}(a) provides a qualitative diagnostic example. 
+For SWaT-A12 event 6, the true manipulated variable is \textit{LIT 101}. 
+\textsf{KGDiag} ranks its one-hop neighbor \textit{FIT 101} first and ranks the actual root cause \textit{LIT 101} second. 
+The dominant relation-level evidence is \textit{feedback\_signal}. 
+This example illustrates that graph-based diagnosis can provide both a suspicious variable neighborhood and a relation-level explanation, rather than only a scalar anomaly score.
+
+\subsection{RQ3: Relation-Level Attribution Query}
+
+Beyond spatial node localization, a practical diagnostic engine should provide actionable semantics by identifying \textit{how} an anomaly propagates through industrial dependencies. 
+\textsf{KGDiag} supports this goal by answering a relation-level attribution query, where the KG-guided spatial association discrepancy is decomposed into typed industrial relations.
+
+To construct the ground-truth evaluation, we derive event-level relation labels from the official attack descriptions and the involved physical mechanisms. 
+Specifically, actuator manipulations are associated with \textit{control\_logic}, abnormal sensor readings or spoofing are associated with \textit{feedback\_signal}, upstream-to-downstream physical disruptions are associated with \textit{physical\_flow}, and delayed influence is associated with \textit{causal\_lag}. 
+For each labeled event in SWaT-A12, we average the relation-specific spatial discrepancy scores computed by \textsf{KGDiag} over the event interval and generate a ranked list of relation types.
+
+We compare \textsf{KGDiag} with two baselines. 
+\textbf{Random Rank} randomly ranks the relation types and provides a lower-bound reference. 
+\textbf{Implicit-Attention} estimates relation importance by summing raw attention scores over node pairs belonging to each relation type, without explicitly injecting typed KG constraints into the discrepancy computation.
+
+Table~\ref{tab:relation-diagnosis} reports the relation-level attribution results. 
+\textsf{KGDiag} achieves strong attribution performance, ranking the correct primary relation type first for 63.6\% of the events and within the top two for 90.9\% of the events. 
+Since the evaluation contains 11 labeled attack events, these values correspond to 7 events correctly ranked at Top-1 and 10 events covered by Top-2. 
+Compared with Implicit-Attention, \textsf{KGDiag} improves Top-1 from 0.364 to 0.636 and reduces the mean rank from 2.091 to 1.455. 
+This indicates that purely data-driven attention weights are not sufficient for reliable semantic attribution, while typed KG-guided discrepancy decomposition provides more actionable diagnostic evidence.
+
+From a system operation perspective, relation-level attribution complements variable-level localization. 
+Conventional detectors mainly output scalar anomaly scores or reconstruction errors, which can identify abnormal sensors but provide limited information about the violated dependency mechanism. 
+In contrast, \textsf{KGDiag} can suggest whether the anomaly is more related to a \textit{control\_logic} violation, a \textit{feedback\_signal} abnormality, a \textit{physical\_flow} inconsistency, or a \textit{causal\_lag} disruption. 
+Such typed diagnostic evidence can support mitigation routing, for example by helping operators decide whether to inspect PLC/control logic, sensor feedback channels, physical process connections, or delayed propagation paths.
+
+\begin{table}[t]
+	\centering
+	\caption{Relation-level attribution query performance on SWaT-A12. \textsf{KGDiag} traces anomaly discrepancies back to typed industrial relation mechanisms.}
+	\label{tab:relation-diagnosis}
+	\small
+	\resizebox{\columnwidth}{!}{%
+		\begin{tabular}{lrrrrr}
+			\toprule
+			Method & Top-1 & Top-2 & MRR & Mean Rank & Events \\
+			\midrule
+			Random Rank & 0.250 & 0.500 & 0.521 & 2.500 & 11 \\
+			Implicit-Attention & 0.364 & 0.545 & 0.594 & 2.091 & 11 \\
+			KGDiag & \textbf{0.636} & \textbf{0.909} & \textbf{0.803} & \textbf{1.455} & 11 \\
+			\bottomrule
+		\end{tabular}
+	}
+\end{table}
+
+Figure~\ref{fig:graph-relation-diagnosis}(b) visualizes the event-level relation scores behind the attribution table.
+Each row corresponds to a SWaT-A12 attack event and each column corresponds to one typed industrial relation.
+The heatmap shows that KGDiag does not only produce a scalar anomaly score; it decomposes the spatial discrepancy into relation-specific evidence that can be queried by operators.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\columnwidth]{figures/graph_relation_diagnosis_combined.png}
+	\caption{Graph and relation-level diagnosis visualization on SWaT-A12. (a) A graph-based root-cause case study for event 6, where node colors indicate diagnostic roles, node annotations show graph-localization ranks and scores, and the highlighted edge denotes the dominant relation-level evidence. (b) Relation-level attribution heatmap across 11 attack events, where cell colors encode row-normalized relation contributions, red boxes mark ground-truth relation types, and black stars mark the top-1 relation predicted by \textsf{KGDiag}.}
+	\Description{A two-panel figure. Panel a shows a SWaT-A12 subgraph around LIT 101, with FIT 101 marked as the top suspicious node, LIT 101 marked as the true root node and ranked second, and the feedback-signal edge highlighted. Panel b shows a heatmap with 11 SWaT-A12 attack events as rows and four relation types as columns, with red boxes for ground-truth relation types and black stars for KGDiag top-1 predictions.}
+	\label{fig:graph-relation-diagnosis}
+\end{figure}
+
+\subsection{RQ4: Component and KG Robustness Ablation}
+
+To evaluate the contribution of each major component in \textsf{KGDiag} and the robustness to incomplete KG information, we conduct a comprehensive ablation study on SWaT-A12. 
+Table~\ref{tab:detection-ablation} compares the following variants:
+\begin{itemize}
+	\item \textbf{Temporal-Only}: disables the KG-guided spatial branch and uses only temporal sequence modeling.
+	\item \textbf{Spatial-Only}: disables the temporal branch and uses only the KG-guided spatial branch for scoring.
+	\item \textbf{No-KG}: replaces the industrial KG with an empty graph, removing explicit structural guidance.
+	\item \textbf{UntypedKG}: preserves binary graph connectivity but removes typed relation semantics.
+	\item \textbf{KG-RandDrop30}: randomly removes 30\% of KG edges before tensorization.
+	\item \textbf{KG-RandDrop50}: randomly removes 50\% of KG edges before tensorization.
+	\item \textbf{w/o State-Sync}: disables the bidirectional cross-branch interaction module before gated fusion.
+	\item \textbf{KGDiag}: uses the full typed KG, temporal-spatial interaction, and gated fusion.
+\end{itemize}
+
+For KG-RandDrop30 and KG-RandDrop50, the KG tensors are regenerated after random edge removal while keeping the node set and input time series unchanged. 
+Each random edge-drop setting is repeated over five trials, and the mean $\pm$ standard deviation is reported. 
+This evaluates whether partial KG information remains useful and how performance degrades as structural prior incompleteness increases.
+
+\begin{table}[t]
+	\centering
+	\caption{Component and KG robustness ablation on SWaT-A12 detection performance. 
+		$\text{Delay}_e$ denotes event detection delay in timestamps. 
+		Random edge-drop variants are reported as mean $\pm$ standard deviation over five trials.}
+	\label{tab:detection-ablation}
+	\small
+	\resizebox{\columnwidth}{!}{%
+		\begin{tabular}{lccc}
+			\toprule
+			Variant & F1 & PR-AUC & $\text{Delay}_e$ \\
+			\midrule
+			Temporal-Only & 0.716 & 0.920 & 68.4 \\
+			Spatial-Only & 0.764 & 0.902 & 44.7 \\
+			No-KG & 0.731 & 0.934 & 61.3 \\
+			UntypedKG & 0.842 & 0.913 & 24.6 \\
+			KG-RandDrop30 & $0.852 \pm 0.015$ & $0.948 \pm 0.006$ & $25.4 \pm 3.8$ \\
+			KG-RandDrop50 & $0.805 \pm 0.024$ & $0.937 \pm 0.010$ & $42.7 \pm 7.2$ \\
+			w/o State-Sync & 0.858 & 0.951 & 31.8 \\
+			KGDiag & \textbf{0.886} & \textbf{0.963} & \textbf{12.2} \\
+			\bottomrule
+		\end{tabular}
+	}
+\end{table}
+
+As shown in Table~\ref{tab:detection-ablation}, the full \textsf{KGDiag} model achieves the best overall detection performance. 
+Compared with Temporal-Only and Spatial-Only, the full model improves F1 and PR-AUC while substantially reducing event detection delay, indicating that temporal dynamics and KG-guided spatial evidence provide complementary signals. 
+The No-KG variant shows that removing graph constraints weakens detection and early-warning behavior, while the gap between UntypedKG and \textsf{KGDiag} suggests that typed relation semantics provide additional benefit beyond binary connectivity. 
+The random edge-drop variants further demonstrate that KG completeness is important: performance decreases from KG-RandDrop30 to KG-RandDrop50 as more edges are removed. 
+Although KG-RandDrop50 approaches the No-KG variant in PR-AUC, it still achieves higher F1 and much lower event detection delay, suggesting that partial KG information remains useful for early warning. 
+The larger standard deviation under KG-RandDrop50 also indicates that severe KG incompleteness introduces stronger structural uncertainty. 
+The w/o State-Sync variant performs worse than the full model, highlighting that cross-branch interaction helps align temporal and structural evidence before final scoring.
+
+\subsection{Discussion}
+
+The experimental results suggest that \textsf{KGDiag} is most effective when meaningful industrial relations are available. 
+On graph-rich datasets such as SWaT-A12 and OscGrid, \textsf{KGDiag} improves anomaly detection and further enables structured diagnosis through root-cause localization and relation-level attribution. 
+On SMD, variables are anonymous server metrics with weaker explicit industrial semantics, which limits the diagnostic value of KG-guided relation modeling. 
+On WADI, the currently available KG contains fewer validated relation edges than SWaT-A12, so the results mainly reflect detection robustness and early event coverage rather than a clean isolation of KG-guided diagnostic benefit.
+
+These observations indicate that KG quality is central to knowledge-guided anomaly diagnosis. 
+A reliable typed KG can provide useful structural constraints and diagnostic semantics, while incomplete or weakly grounded relations may limit the advantage of KG-guided modeling. 
+This also motivates future work on automatic KG refinement, uncertainty-aware relation weighting, and robust threshold calibration to reduce false alarms while preserving early detection.
+\section{Conclusion}
+
+This paper presented \textsf{KGDiag}, a knowledge-guided anomaly diagnosis framework for industrial multivariate time series. 
+Unlike conventional anomaly detectors that mainly output timestamp-level anomaly scores, \textsf{KGDiag} integrates temporal association modeling with KG-constrained spatial association learning and decomposes spatial discrepancy into typed industrial relations. 
+This design enables three complementary capabilities: anomaly detection, graph-based root-cause localization, and relation-level attribution.
+
+The experimental results show that \textsf{KGDiag} is particularly effective on graph-rich industrial datasets, where meaningful physical, control, feedback, and causal-lag relations are available. 
+On SWaT-A12 and OscGrid, \textsf{KGDiag} improves anomaly detection performance and reduces event detection delay, indicating stronger early-warning capability. 
+Beyond detection, \textsf{KGDiag} improves root-cause ranking on SWaT-A12 and provides relation-level diagnostic evidence that conventional baselines do not natively produce. 
+The ablation study further confirms that temporal modeling, KG-guided spatial evidence, typed relation semantics, and cross-branch interaction jointly contribute to the final performance.
+
+These results suggest that explicit industrial knowledge can extend multivariate time-series anomaly detection from scalar score prediction toward structured diagnosis. 
+At the same time, the effectiveness of \textsf{KGDiag} depends on the quality and completeness of the available knowledge graph. 
+Future work will investigate automatic KG refinement, uncertainty-aware relation weighting, robust threshold calibration, and deployment-oriented runtime profiling under realistic industrial monitoring workloads.
+
+%\clearpage
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{sample}
+
+\end{document}
+\endinput

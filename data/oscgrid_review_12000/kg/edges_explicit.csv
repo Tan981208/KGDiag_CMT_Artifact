@@ -1,0 +1,138 @@
+edge_id,src_id,dst_id,relation_type,edge_class,lag,weight,confidence,source,is_static,description
+edge::ia::physical_flow::ib,signal::ia,signal::ib,physical_flow,explicit,0,0.95,0.95,engineering_prior,True,Three-phase current coupling.
+edge::ia::physical_flow::ic,signal::ia,signal::ic,physical_flow,explicit,0,0.95,0.95,engineering_prior,True,Three-phase current coupling.
+edge::ib::physical_flow::ia,signal::ib,signal::ia,physical_flow,explicit,0,0.95,0.95,engineering_prior,True,Three-phase current coupling.
+edge::ib::physical_flow::ic,signal::ib,signal::ic,physical_flow,explicit,0,0.95,0.95,engineering_prior,True,Three-phase current coupling.
+edge::ic::physical_flow::ia,signal::ic,signal::ia,physical_flow,explicit,0,0.95,0.95,engineering_prior,True,Three-phase current coupling.
+edge::ic::physical_flow::ib,signal::ic,signal::ib,physical_flow,explicit,0,0.95,0.95,engineering_prior,True,Three-phase current coupling.
+edge::ua_bb::physical_flow::ub_bb,signal::ua_bb,signal::ub_bb,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Busbar phase-voltage coupling.
+edge::ua_bb::physical_flow::uc_bb,signal::ua_bb,signal::uc_bb,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Busbar phase-voltage coupling.
+edge::ua_bb::physical_flow::un_bb,signal::ua_bb,signal::un_bb,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Busbar phase-voltage coupling.
+edge::ub_bb::physical_flow::ua_bb,signal::ub_bb,signal::ua_bb,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Busbar phase-voltage coupling.
+edge::ub_bb::physical_flow::uc_bb,signal::ub_bb,signal::uc_bb,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Busbar phase-voltage coupling.
+edge::ub_bb::physical_flow::un_bb,signal::ub_bb,signal::un_bb,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Busbar phase-voltage coupling.
+edge::uc_bb::physical_flow::ua_bb,signal::uc_bb,signal::ua_bb,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Busbar phase-voltage coupling.
+edge::uc_bb::physical_flow::ub_bb,signal::uc_bb,signal::ub_bb,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Busbar phase-voltage coupling.
+edge::uc_bb::physical_flow::un_bb,signal::uc_bb,signal::un_bb,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Busbar phase-voltage coupling.
+edge::un_bb::physical_flow::ua_bb,signal::un_bb,signal::ua_bb,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Busbar phase-voltage coupling.
+edge::un_bb::physical_flow::ub_bb,signal::un_bb,signal::ub_bb,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Busbar phase-voltage coupling.
+edge::un_bb::physical_flow::uc_bb,signal::un_bb,signal::uc_bb,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Busbar phase-voltage coupling.
+edge::ua_cl::physical_flow::ub_cl,signal::ua_cl,signal::ub_cl,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Cable-line phase-voltage coupling.
+edge::ua_cl::physical_flow::uc_cl,signal::ua_cl,signal::uc_cl,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Cable-line phase-voltage coupling.
+edge::ua_cl::physical_flow::un_cl,signal::ua_cl,signal::un_cl,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Cable-line phase-voltage coupling.
+edge::ub_cl::physical_flow::ua_cl,signal::ub_cl,signal::ua_cl,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Cable-line phase-voltage coupling.
+edge::ub_cl::physical_flow::uc_cl,signal::ub_cl,signal::uc_cl,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Cable-line phase-voltage coupling.
+edge::ub_cl::physical_flow::un_cl,signal::ub_cl,signal::un_cl,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Cable-line phase-voltage coupling.
+edge::uc_cl::physical_flow::ua_cl,signal::uc_cl,signal::ua_cl,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Cable-line phase-voltage coupling.
+edge::uc_cl::physical_flow::ub_cl,signal::uc_cl,signal::ub_cl,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Cable-line phase-voltage coupling.
+edge::uc_cl::physical_flow::un_cl,signal::uc_cl,signal::un_cl,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Cable-line phase-voltage coupling.
+edge::un_cl::physical_flow::ua_cl,signal::un_cl,signal::ua_cl,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Cable-line phase-voltage coupling.
+edge::un_cl::physical_flow::ub_cl,signal::un_cl,signal::ub_cl,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Cable-line phase-voltage coupling.
+edge::un_cl::physical_flow::uc_cl,signal::un_cl,signal::uc_cl,physical_flow,explicit,0,0.9,0.9,engineering_prior,True,Cable-line phase-voltage coupling.
+edge::uab_bb::control_logic::ubc_bb,signal::uab_bb,signal::ubc_bb,control_logic,explicit,0,0.8,0.8,engineering_prior,True,Busbar line-voltage coupling.
+edge::uab_bb::control_logic::uca_bb,signal::uab_bb,signal::uca_bb,control_logic,explicit,0,0.8,0.8,engineering_prior,True,Busbar line-voltage coupling.
+edge::ubc_bb::control_logic::uab_bb,signal::ubc_bb,signal::uab_bb,control_logic,explicit,0,0.8,0.8,engineering_prior,True,Busbar line-voltage coupling.
+edge::ubc_bb::control_logic::uca_bb,signal::ubc_bb,signal::uca_bb,control_logic,explicit,0,0.8,0.8,engineering_prior,True,Busbar line-voltage coupling.
+edge::uca_bb::control_logic::uab_bb,signal::uca_bb,signal::uab_bb,control_logic,explicit,0,0.8,0.8,engineering_prior,True,Busbar line-voltage coupling.
+edge::uca_bb::control_logic::ubc_bb,signal::uca_bb,signal::ubc_bb,control_logic,explicit,0,0.8,0.8,engineering_prior,True,Busbar line-voltage coupling.
+edge::uab_cl::control_logic::ubc_cl,signal::uab_cl,signal::ubc_cl,control_logic,explicit,0,0.8,0.8,engineering_prior,True,Cable-line line-voltage coupling.
+edge::uab_cl::control_logic::uca_cl,signal::uab_cl,signal::uca_cl,control_logic,explicit,0,0.8,0.8,engineering_prior,True,Cable-line line-voltage coupling.
+edge::ubc_cl::control_logic::uab_cl,signal::ubc_cl,signal::uab_cl,control_logic,explicit,0,0.8,0.8,engineering_prior,True,Cable-line line-voltage coupling.
+edge::ubc_cl::control_logic::uca_cl,signal::ubc_cl,signal::uca_cl,control_logic,explicit,0,0.8,0.8,engineering_prior,True,Cable-line line-voltage coupling.
+edge::uca_cl::control_logic::uab_cl,signal::uca_cl,signal::uab_cl,control_logic,explicit,0,0.8,0.8,engineering_prior,True,Cable-line line-voltage coupling.
+edge::uca_cl::control_logic::ubc_cl,signal::uca_cl,signal::ubc_cl,control_logic,explicit,0,0.8,0.8,engineering_prior,True,Cable-line line-voltage coupling.
+edge::ua_bb::physical_flow::ua_cl,signal::ua_bb,signal::ua_cl,physical_flow,explicit,0,1.0,0.95,engineering_prior,True,Same-phase transfer from busbar to cable line.
+edge::ua_cl::feedback_signal::ua_bb,signal::ua_cl,signal::ua_bb,feedback_signal,explicit,0,0.6,0.6,engineering_prior,True,Feedback from cable line to busbar.
+edge::ub_bb::physical_flow::ub_cl,signal::ub_bb,signal::ub_cl,physical_flow,explicit,0,1.0,0.95,engineering_prior,True,Same-phase transfer from busbar to cable line.
+edge::ub_cl::feedback_signal::ub_bb,signal::ub_cl,signal::ub_bb,feedback_signal,explicit,0,0.6,0.6,engineering_prior,True,Feedback from cable line to busbar.
+edge::uc_bb::physical_flow::uc_cl,signal::uc_bb,signal::uc_cl,physical_flow,explicit,0,1.0,0.95,engineering_prior,True,Same-phase transfer from busbar to cable line.
+edge::uc_cl::feedback_signal::uc_bb,signal::uc_cl,signal::uc_bb,feedback_signal,explicit,0,0.6,0.6,engineering_prior,True,Feedback from cable line to busbar.
+edge::un_bb::physical_flow::un_cl,signal::un_bb,signal::un_cl,physical_flow,explicit,0,1.0,0.95,engineering_prior,True,Same-phase transfer from busbar to cable line.
+edge::un_cl::feedback_signal::un_bb,signal::un_cl,signal::un_bb,feedback_signal,explicit,0,0.6,0.6,engineering_prior,True,Feedback from cable line to busbar.
+edge::ua_bb::control_logic::uab_bb,signal::ua_bb,signal::uab_bb,control_logic,explicit,0,0.85,0.85,engineering_prior,True,Phase voltage contributes to line voltage.
+edge::uab_bb::control_logic::ua_bb,signal::uab_bb,signal::ua_bb,control_logic,explicit,0,0.82,0.8,physics_proxy,True,KVL proxy: line voltage constrains phase voltage difference.
+edge::uab_bb::feedback_signal::ua_bb,signal::uab_bb,signal::ua_bb,feedback_signal,explicit,0,0.55,0.55,engineering_prior,True,Line voltage reflects phase condition.
+edge::ub_bb::control_logic::uab_bb,signal::ub_bb,signal::uab_bb,control_logic,explicit,0,0.85,0.85,engineering_prior,True,Phase voltage contributes to line voltage.
+edge::uab_bb::control_logic::ub_bb,signal::uab_bb,signal::ub_bb,control_logic,explicit,0,0.82,0.8,physics_proxy,True,KVL proxy: line voltage constrains phase voltage difference.
+edge::uab_bb::feedback_signal::ub_bb,signal::uab_bb,signal::ub_bb,feedback_signal,explicit,0,0.55,0.55,engineering_prior,True,Line voltage reflects phase condition.
+edge::ua_cl::control_logic::uab_cl,signal::ua_cl,signal::uab_cl,control_logic,explicit,0,0.85,0.85,engineering_prior,True,Phase voltage contributes to line voltage.
+edge::uab_cl::control_logic::ua_cl,signal::uab_cl,signal::ua_cl,control_logic,explicit,0,0.82,0.8,physics_proxy,True,KVL proxy: line voltage constrains phase voltage difference.
+edge::uab_cl::feedback_signal::ua_cl,signal::uab_cl,signal::ua_cl,feedback_signal,explicit,0,0.55,0.55,engineering_prior,True,Line voltage reflects phase condition.
+edge::ub_cl::control_logic::uab_cl,signal::ub_cl,signal::uab_cl,control_logic,explicit,0,0.85,0.85,engineering_prior,True,Phase voltage contributes to line voltage.
+edge::uab_cl::control_logic::ub_cl,signal::uab_cl,signal::ub_cl,control_logic,explicit,0,0.82,0.8,physics_proxy,True,KVL proxy: line voltage constrains phase voltage difference.
+edge::uab_cl::feedback_signal::ub_cl,signal::uab_cl,signal::ub_cl,feedback_signal,explicit,0,0.55,0.55,engineering_prior,True,Line voltage reflects phase condition.
+edge::ub_bb::control_logic::ubc_bb,signal::ub_bb,signal::ubc_bb,control_logic,explicit,0,0.85,0.85,engineering_prior,True,Phase voltage contributes to line voltage.
+edge::ubc_bb::control_logic::ub_bb,signal::ubc_bb,signal::ub_bb,control_logic,explicit,0,0.82,0.8,physics_proxy,True,KVL proxy: line voltage constrains phase voltage difference.
+edge::ubc_bb::feedback_signal::ub_bb,signal::ubc_bb,signal::ub_bb,feedback_signal,explicit,0,0.55,0.55,engineering_prior,True,Line voltage reflects phase condition.
+edge::uc_bb::control_logic::ubc_bb,signal::uc_bb,signal::ubc_bb,control_logic,explicit,0,0.85,0.85,engineering_prior,True,Phase voltage contributes to line voltage.
+edge::ubc_bb::control_logic::uc_bb,signal::ubc_bb,signal::uc_bb,control_logic,explicit,0,0.82,0.8,physics_proxy,True,KVL proxy: line voltage constrains phase voltage difference.
+edge::ubc_bb::feedback_signal::uc_bb,signal::ubc_bb,signal::uc_bb,feedback_signal,explicit,0,0.55,0.55,engineering_prior,True,Line voltage reflects phase condition.
+edge::ub_cl::control_logic::ubc_cl,signal::ub_cl,signal::ubc_cl,control_logic,explicit,0,0.85,0.85,engineering_prior,True,Phase voltage contributes to line voltage.
+edge::ubc_cl::control_logic::ub_cl,signal::ubc_cl,signal::ub_cl,control_logic,explicit,0,0.82,0.8,physics_proxy,True,KVL proxy: line voltage constrains phase voltage difference.
+edge::ubc_cl::feedback_signal::ub_cl,signal::ubc_cl,signal::ub_cl,feedback_signal,explicit,0,0.55,0.55,engineering_prior,True,Line voltage reflects phase condition.
+edge::uc_cl::control_logic::ubc_cl,signal::uc_cl,signal::ubc_cl,control_logic,explicit,0,0.85,0.85,engineering_prior,True,Phase voltage contributes to line voltage.
+edge::ubc_cl::control_logic::uc_cl,signal::ubc_cl,signal::uc_cl,control_logic,explicit,0,0.82,0.8,physics_proxy,True,KVL proxy: line voltage constrains phase voltage difference.
+edge::ubc_cl::feedback_signal::uc_cl,signal::ubc_cl,signal::uc_cl,feedback_signal,explicit,0,0.55,0.55,engineering_prior,True,Line voltage reflects phase condition.
+edge::uc_bb::control_logic::uca_bb,signal::uc_bb,signal::uca_bb,control_logic,explicit,0,0.85,0.85,engineering_prior,True,Phase voltage contributes to line voltage.
+edge::uca_bb::control_logic::uc_bb,signal::uca_bb,signal::uc_bb,control_logic,explicit,0,0.82,0.8,physics_proxy,True,KVL proxy: line voltage constrains phase voltage difference.
+edge::uca_bb::feedback_signal::uc_bb,signal::uca_bb,signal::uc_bb,feedback_signal,explicit,0,0.55,0.55,engineering_prior,True,Line voltage reflects phase condition.
+edge::ua_bb::control_logic::uca_bb,signal::ua_bb,signal::uca_bb,control_logic,explicit,0,0.85,0.85,engineering_prior,True,Phase voltage contributes to line voltage.
+edge::uca_bb::control_logic::ua_bb,signal::uca_bb,signal::ua_bb,control_logic,explicit,0,0.82,0.8,physics_proxy,True,KVL proxy: line voltage constrains phase voltage difference.
+edge::uca_bb::feedback_signal::ua_bb,signal::uca_bb,signal::ua_bb,feedback_signal,explicit,0,0.55,0.55,engineering_prior,True,Line voltage reflects phase condition.
+edge::uc_cl::control_logic::uca_cl,signal::uc_cl,signal::uca_cl,control_logic,explicit,0,0.85,0.85,engineering_prior,True,Phase voltage contributes to line voltage.
+edge::uca_cl::control_logic::uc_cl,signal::uca_cl,signal::uc_cl,control_logic,explicit,0,0.82,0.8,physics_proxy,True,KVL proxy: line voltage constrains phase voltage difference.
+edge::uca_cl::feedback_signal::uc_cl,signal::uca_cl,signal::uc_cl,feedback_signal,explicit,0,0.55,0.55,engineering_prior,True,Line voltage reflects phase condition.
+edge::ua_cl::control_logic::uca_cl,signal::ua_cl,signal::uca_cl,control_logic,explicit,0,0.85,0.85,engineering_prior,True,Phase voltage contributes to line voltage.
+edge::uca_cl::control_logic::ua_cl,signal::uca_cl,signal::ua_cl,control_logic,explicit,0,0.82,0.8,physics_proxy,True,KVL proxy: line voltage constrains phase voltage difference.
+edge::uca_cl::feedback_signal::ua_cl,signal::uca_cl,signal::ua_cl,feedback_signal,explicit,0,0.55,0.55,engineering_prior,True,Line voltage reflects phase condition.
+edge::ua_bb::physical_flow::ia,signal::ua_bb,signal::ia,physical_flow,explicit,0,0.92,0.8,physics_proxy,True,Ohm-law proxy: same-phase voltage constrains current under load/fault conditions.
+edge::ia::physical_flow::ua_bb,signal::ia,signal::ua_bb,physical_flow,explicit,0,0.88,0.8,physics_proxy,True,Ohm-law proxy: same-phase current constrains voltage under load/fault conditions.
+edge::ia::feedback_signal::ua_bb,signal::ia,signal::ua_bb,feedback_signal,explicit,0,0.5,0.5,engineering_prior,True,Current and voltage co-vary under load/fault conditions.
+edge::ua_cl::physical_flow::ia,signal::ua_cl,signal::ia,physical_flow,explicit,0,0.92,0.8,physics_proxy,True,Ohm-law proxy: same-phase voltage constrains current under load/fault conditions.
+edge::ia::physical_flow::ua_cl,signal::ia,signal::ua_cl,physical_flow,explicit,0,0.88,0.8,physics_proxy,True,Ohm-law proxy: same-phase current constrains voltage under load/fault conditions.
+edge::ia::feedback_signal::ua_cl,signal::ia,signal::ua_cl,feedback_signal,explicit,0,0.5,0.5,engineering_prior,True,Current and voltage co-vary under load/fault conditions.
+edge::ub_bb::physical_flow::ib,signal::ub_bb,signal::ib,physical_flow,explicit,0,0.92,0.8,physics_proxy,True,Ohm-law proxy: same-phase voltage constrains current under load/fault conditions.
+edge::ib::physical_flow::ub_bb,signal::ib,signal::ub_bb,physical_flow,explicit,0,0.88,0.8,physics_proxy,True,Ohm-law proxy: same-phase current constrains voltage under load/fault conditions.
+edge::ib::feedback_signal::ub_bb,signal::ib,signal::ub_bb,feedback_signal,explicit,0,0.5,0.5,engineering_prior,True,Current and voltage co-vary under load/fault conditions.
+edge::ub_cl::physical_flow::ib,signal::ub_cl,signal::ib,physical_flow,explicit,0,0.92,0.8,physics_proxy,True,Ohm-law proxy: same-phase voltage constrains current under load/fault conditions.
+edge::ib::physical_flow::ub_cl,signal::ib,signal::ub_cl,physical_flow,explicit,0,0.88,0.8,physics_proxy,True,Ohm-law proxy: same-phase current constrains voltage under load/fault conditions.
+edge::ib::feedback_signal::ub_cl,signal::ib,signal::ub_cl,feedback_signal,explicit,0,0.5,0.5,engineering_prior,True,Current and voltage co-vary under load/fault conditions.
+edge::uc_bb::physical_flow::ic,signal::uc_bb,signal::ic,physical_flow,explicit,0,0.92,0.8,physics_proxy,True,Ohm-law proxy: same-phase voltage constrains current under load/fault conditions.
+edge::ic::physical_flow::uc_bb,signal::ic,signal::uc_bb,physical_flow,explicit,0,0.88,0.8,physics_proxy,True,Ohm-law proxy: same-phase current constrains voltage under load/fault conditions.
+edge::ic::feedback_signal::uc_bb,signal::ic,signal::uc_bb,feedback_signal,explicit,0,0.5,0.5,engineering_prior,True,Current and voltage co-vary under load/fault conditions.
+edge::uc_cl::physical_flow::ic,signal::uc_cl,signal::ic,physical_flow,explicit,0,0.92,0.8,physics_proxy,True,Ohm-law proxy: same-phase voltage constrains current under load/fault conditions.
+edge::ic::physical_flow::uc_cl,signal::ic,signal::uc_cl,physical_flow,explicit,0,0.88,0.8,physics_proxy,True,Ohm-law proxy: same-phase current constrains voltage under load/fault conditions.
+edge::ic::feedback_signal::uc_cl,signal::ic,signal::uc_cl,feedback_signal,explicit,0,0.5,0.5,engineering_prior,True,Current and voltage co-vary under load/fault conditions.
+edge::ia::control_logic::ib,signal::ia,signal::ib,control_logic,explicit,0,0.78,0.75,physics_proxy,True,KCL proxy: three-phase current balance relation.
+edge::ib::control_logic::ic,signal::ib,signal::ic,control_logic,explicit,0,0.78,0.75,physics_proxy,True,KCL proxy: three-phase current balance relation.
+edge::ic::control_logic::ia,signal::ic,signal::ia,control_logic,explicit,0,0.78,0.75,physics_proxy,True,KCL proxy: three-phase current balance relation.
+edge::un_bb::feedback_signal::ua_bb,signal::un_bb,signal::ua_bb,feedback_signal,explicit,0,0.72,0.7,physics_proxy,True,Neutral voltage reflects phase imbalance under Kirchhoff constraints.
+edge::ua_bb::control_logic::un_bb,signal::ua_bb,signal::un_bb,control_logic,explicit,0,0.72,0.7,physics_proxy,True,Phase voltage contributes to neutral balance under Kirchhoff constraints.
+edge::un_bb::feedback_signal::ub_bb,signal::un_bb,signal::ub_bb,feedback_signal,explicit,0,0.72,0.7,physics_proxy,True,Neutral voltage reflects phase imbalance under Kirchhoff constraints.
+edge::ub_bb::control_logic::un_bb,signal::ub_bb,signal::un_bb,control_logic,explicit,0,0.72,0.7,physics_proxy,True,Phase voltage contributes to neutral balance under Kirchhoff constraints.
+edge::un_bb::feedback_signal::uc_bb,signal::un_bb,signal::uc_bb,feedback_signal,explicit,0,0.72,0.7,physics_proxy,True,Neutral voltage reflects phase imbalance under Kirchhoff constraints.
+edge::uc_bb::control_logic::un_bb,signal::uc_bb,signal::un_bb,control_logic,explicit,0,0.72,0.7,physics_proxy,True,Phase voltage contributes to neutral balance under Kirchhoff constraints.
+edge::un_cl::feedback_signal::ua_cl,signal::un_cl,signal::ua_cl,feedback_signal,explicit,0,0.72,0.7,physics_proxy,True,Neutral voltage reflects phase imbalance under Kirchhoff constraints.
+edge::ua_cl::control_logic::un_cl,signal::ua_cl,signal::un_cl,control_logic,explicit,0,0.72,0.7,physics_proxy,True,Phase voltage contributes to neutral balance under Kirchhoff constraints.
+edge::un_cl::feedback_signal::ub_cl,signal::un_cl,signal::ub_cl,feedback_signal,explicit,0,0.72,0.7,physics_proxy,True,Neutral voltage reflects phase imbalance under Kirchhoff constraints.
+edge::ub_cl::control_logic::un_cl,signal::ub_cl,signal::un_cl,control_logic,explicit,0,0.72,0.7,physics_proxy,True,Phase voltage contributes to neutral balance under Kirchhoff constraints.
+edge::un_cl::feedback_signal::uc_cl,signal::un_cl,signal::uc_cl,feedback_signal,explicit,0,0.72,0.7,physics_proxy,True,Neutral voltage reflects phase imbalance under Kirchhoff constraints.
+edge::uc_cl::control_logic::un_cl,signal::uc_cl,signal::un_cl,control_logic,explicit,0,0.72,0.7,physics_proxy,True,Phase voltage contributes to neutral balance under Kirchhoff constraints.
+edge::signal_ia::belongs_to_stage::stage_current,signal::ia,stage::current,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,IA belongs to stage CURRENT.
+edge::signal_ib::belongs_to_stage::stage_current,signal::ib,stage::current,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,IB belongs to stage CURRENT.
+edge::signal_ic::belongs_to_stage::stage_current,signal::ic,stage::current,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,IC belongs to stage CURRENT.
+edge::signal_ua_bb::belongs_to_stage::stage_busbar,signal::ua_bb,stage::busbar,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UA BB belongs to stage BUSBAR.
+edge::signal_ub_bb::belongs_to_stage::stage_busbar,signal::ub_bb,stage::busbar,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UB BB belongs to stage BUSBAR.
+edge::signal_uc_bb::belongs_to_stage::stage_busbar,signal::uc_bb,stage::busbar,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UC BB belongs to stage BUSBAR.
+edge::signal_un_bb::belongs_to_stage::stage_busbar,signal::un_bb,stage::busbar,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UN BB belongs to stage BUSBAR.
+edge::signal_uab_bb::belongs_to_stage::stage_busbar,signal::uab_bb,stage::busbar,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UAB BB belongs to stage BUSBAR.
+edge::signal_ubc_bb::belongs_to_stage::stage_busbar,signal::ubc_bb,stage::busbar,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UBC BB belongs to stage BUSBAR.
+edge::signal_uca_bb::belongs_to_stage::stage_busbar,signal::uca_bb,stage::busbar,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UCA BB belongs to stage BUSBAR.
+edge::signal_ua_cl::belongs_to_stage::stage_cableline,signal::ua_cl,stage::cableline,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UA CL belongs to stage CABLELINE.
+edge::signal_ub_cl::belongs_to_stage::stage_cableline,signal::ub_cl,stage::cableline,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UB CL belongs to stage CABLELINE.
+edge::signal_uc_cl::belongs_to_stage::stage_cableline,signal::uc_cl,stage::cableline,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UC CL belongs to stage CABLELINE.
+edge::signal_un_cl::belongs_to_stage::stage_cableline,signal::un_cl,stage::cableline,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UN CL belongs to stage CABLELINE.
+edge::signal_uab_cl::belongs_to_stage::stage_cableline,signal::uab_cl,stage::cableline,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UAB CL belongs to stage CABLELINE.
+edge::signal_ubc_cl::belongs_to_stage::stage_cableline,signal::ubc_cl,stage::cableline,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UBC CL belongs to stage CABLELINE.
+edge::signal_uca_cl::belongs_to_stage::stage_cableline,signal::uca_cl,stage::cableline,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UCA CL belongs to stage CABLELINE.
+edge::stage_busbar::stage_sequence::stage_cableline,stage::busbar,stage::cableline,stage_sequence,explicit,0,0.8,0.8,engineering_prior,True,Busbar-side quantities propagate to cable-line side quantities.

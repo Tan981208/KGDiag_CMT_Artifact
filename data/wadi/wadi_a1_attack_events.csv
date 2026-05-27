@@ -1,0 +1,17 @@
+event_id,start_time,end_time,attack_point,impact
+1,2017-10-09 19:25:00,2017-10-09 19:50:16,1MV001,Overflow of primary grid tank
+2,2017-10-10 10:24:10,2017-10-10 10:34:00,1FIT001,Chemical dosing pumps start (increase of chemical dosing)
+3,2017-10-10 10:55:00,2017-10-10 11:24:00,2LIT002,Drain the evevated reservoir tank
+4,2017-10-10 11:07:46,2017-10-10 11:12:15,1AIT001,Raw water tank drain values opens  (IMpact is obesrved till 11:27:16 AM)
+5,2017-10-10 11:30:40,2017-10-10 11:44:50,"2MCV101, 2MCV201",No water to consumers
+6,2017-10-10 13:39:30,2017-10-10 13:50:40,"2MCV101, 2MCv201",
+7,2017-10-10 14:48:17,2017-10-10 14:59:55,1_AIT_002,Drain valves-1MV002 and 1MV002 Open
+8,2017-10-10 14:53:44,2017-10-10 15:00:32,2MV003,Supply contaminated water to ER tank
+9,2017-10-10 17:40:00,2017-10-10 17:49:40,2MCV007,Water leakage
+10,2017-10-11 10:55:00,2017-10-11 10:56:27,1-P-005 On and  1-P-006 OFF,Pipe bursts
+11,2017-10-11 11:17:54,2017-10-11 11:31:20,1MV001,Damage 1MV001 and raw water pump and after some time ER tank drains
+12,2017-10-11 11:36:31,2017-10-11 11:47:00,2MCV007,Booster will never turn on as 2FIT002 shows the reading > Total consumpyion flow rate
+13,2017-10-11 11:59:00,2017-10-11 12:05:00,2MCV007,In this case booster is On but 2MCV007 is open to waste the water
+14,2017-10-11 12:07:30,2017-10-11 12:10:52,2PIC003,Intermittent supply to consumer tanks
+15,2017-10-11 12:16:00,2017-10-11 12:25:36,1P001and 1P003,Stop chmical dosing to the raw water tank
+16,2017-10-11 15:26:30,2017-10-11 15:37:00,2LIT002,Overflow of Elevated Reservoir tank

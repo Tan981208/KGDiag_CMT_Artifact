@@ -1,0 +1,13 @@
+{
+  "graph_name": "SWaT2026 A12 KG",
+  "file_path": "F:\\pythonProject9\\main_scripts\\work_dirs\\swat2026_a12\\swat2026_a12_project9.csv",
+  "num_candidate_signals": 86,
+  "num_observed_signal_nodes": 63,
+  "num_stage_nodes": 6,
+  "num_explicit_edges": 110,
+  "num_implicit_edges": 139,
+  "num_total_edges": 261,
+  "remove_zero_var": true,
+  "num_causal_edges": 12,
+  "causal_lag_source": "normal_train_lagged_correlation"
+}

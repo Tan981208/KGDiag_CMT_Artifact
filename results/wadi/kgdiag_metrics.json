@@ -1,0 +1,514 @@
+{
+  "base_threshold_point": 0.3927363543800224,
+  "threshold_window": 10.724972483622803,
+  "threshold_point": 0.3927363543800224,
+  "tuned_min_consecutive_points": 3,
+  "tuned_max_gap_points": 0,
+  "use_phase_threshold": false,
+  "phase_threshold_info": {
+    "enabled": false,
+    "period": 288,
+    "offset": 0,
+    "method": "pot",
+    "scale": 1.0,
+    "min_count": 16,
+    "reason": "disabled_or_invalid_period"
+  },
+  "val_tuning": {
+    "enabled": false,
+    "metric": "event_f1",
+    "selected_metric": NaN,
+    "selected_point_f1": NaN,
+    "selected_event_f1": NaN,
+    "num_threshold_candidates": 0,
+    "reason": "no_positive_in_val"
+  },
+  "train_metrics": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": NaN,
+    "pr_auc": -0.0,
+    "threshold": 10.724972483622803
+  },
+  "train_metrics_point": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": NaN,
+    "pr_auc": -0.0,
+    "threshold": 0.3927363543800224
+  },
+  "train_metrics_point_consecutive": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "threshold": 0.3927363543800224
+  },
+  "train_event_metrics_point_consecutive": {
+    "event_precision": 0.0,
+    "event_recall": 0.0,
+    "event_f1": 0.0,
+    "num_gt_events": 0.0,
+    "num_pred_events": 17.0,
+    "num_detected_events": 0.0,
+    "num_true_alarm_events": 0.0,
+    "num_missed_events": 0.0,
+    "mean_detection_delay": NaN,
+    "median_detection_delay": NaN,
+    "mean_signed_detection_delay": NaN,
+    "median_signed_detection_delay": NaN,
+    "early_alarm_events": 0.0,
+    "early_alarm_ratio": 0.0
+  },
+  "val_metrics_window": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": NaN,
+    "pr_auc": -0.0,
+    "threshold": 10.724972483622803
+  },
+  "val_metrics_point": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": NaN,
+    "pr_auc": -0.0,
+    "threshold": 0.3927363543800224
+  },
+  "val_metrics_point_consecutive": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "threshold": 0.3927363543800224
+  },
+  "val_event_metrics_point_consecutive": {
+    "event_precision": 0.0,
+    "event_recall": 0.0,
+    "event_f1": 0.0,
+    "num_gt_events": 0.0,
+    "num_pred_events": 1.0,
+    "num_detected_events": 0.0,
+    "num_true_alarm_events": 0.0,
+    "num_missed_events": 0.0,
+    "mean_detection_delay": NaN,
+    "median_detection_delay": NaN,
+    "mean_signed_detection_delay": NaN,
+    "median_signed_detection_delay": NaN,
+    "early_alarm_events": 0.0,
+    "early_alarm_ratio": 0.0
+  },
+  "test_metrics_window": {
+    "precision": 0.40321323884085936,
+    "recall": 1.0,
+    "f1": 0.5746998783647999,
+    "roc_auc": 0.49586227243934466,
+    "pr_auc": 0.37562695824762243,
+    "threshold": 10.724972483622803
+  },
+  "test_metrics_point": {
+    "precision": 0.3696231583623306,
+    "recall": 1.0,
+    "f1": 0.5397443174139842,
+    "roc_auc": 0.4909137327460449,
+    "pr_auc": 0.347518614700447,
+    "threshold": 0.3927363543800224
+  },
+  "test_metrics_point_consecutive": {
+    "precision": 0.3696231583623306,
+    "recall": 1.0,
+    "f1": 0.5397443174139842,
+    "threshold": 0.3927363543800224
+  },
+  "test_event_metrics_point_consecutive": {
+    "event_precision": 1.0,
+    "event_recall": 1.0,
+    "event_f1": 0.9999999999995,
+    "num_gt_events": 14.0,
+    "num_pred_events": 1.0,
+    "num_detected_events": 14.0,
+    "num_true_alarm_events": 1.0,
+    "num_missed_events": 0.0,
+    "mean_detection_delay": 0.0,
+    "median_detection_delay": 0.0,
+    "mean_signed_detection_delay": -15094.07142857143,
+    "median_signed_detection_delay": -17055.5,
+    "early_alarm_events": 14.0,
+    "early_alarm_ratio": 1.0
+  },
+  "test_metrics_point_adjusted": {
+    "precision": 0.3696231583623306,
+    "recall": 1.0,
+    "f1": 0.5397443174139842,
+    "threshold": 0.3927363543800224,
+    "accuracy": 0.3696231583623306,
+    "min_consecutive_points": 3,
+    "max_gap_points": 0
+  },
+  "graph_summary": {
+    "num_nodes": 92,
+    "num_nonzero_entries": 92,
+    "num_loaded_edges": 0,
+    "edge_classes": [
+      "causal",
+      "explicit"
+    ],
+    "directed": false,
+    "weight_mode": "confidence",
+    "relation_counts": {},
+    "relation_vocab": {
+      "<none>": 0,
+      "<self>": 1
+    }
+  },
+  "relation_group_ids": {},
+  "relation_weights": {
+    "physical_flow": 1.0,
+    "control_logic": 1.0,
+    "feedback_signal": 1.0,
+    "causal_lag": 1.0
+  },
+  "score_calibration": {
+    "mode": "none",
+    "weights": {
+      "rec": 1.0,
+      "temporal": 1.0,
+      "dynamic": 0.0,
+      "spatial_physical_flow": 1.0,
+      "spatial_control_logic": 1.0,
+      "spatial_feedback_signal": 1.0,
+      "spatial_causal_lag": 1.0
+    },
+    "component_stats": {
+      "rec": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "temporal": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "dynamic": {
+        "base_weight": 0.0,
+        "weight": 0.0,
+        "reason": "configured"
+      },
+      "spatial_physical_flow": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "spatial_control_logic": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "spatial_feedback_signal": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      },
+      "spatial_causal_lag": {
+        "base_weight": 1.0,
+        "weight": 1.0,
+        "reason": "configured"
+      }
+    }
+  },
+  "config": {
+    "file_path": "F:\\pythonProject9\\main_scripts\\work_dirs\\wadi_a1_classic\\wadi_a1_classic_project9.csv",
+    "train_row_start": 0,
+    "train_row_end": 30000,
+    "test_row_start": 30000,
+    "test_row_end": 57014,
+    "feature_col_start": 3,
+    "feature_col_end": 126,
+    "feature_catalog_mode": "swat",
+    "remove_zero_var": true,
+    "sr_clean": false,
+    "sr_window": 3,
+    "sr_quantile": 0.995,
+    "sr_replace_window": 5,
+    "scaler_fit": "train",
+    "lr": 0.0001,
+    "epochs": 10,
+    "patience": 10,
+    "min_delta": 0.0,
+    "lr_decay_every": 5,
+    "lr_decay_gamma": 0.5,
+    "min_lr": 1e-06,
+    "k": 3.0,
+    "win_size": 64,
+    "d_model": 64,
+    "n_heads": 4,
+    "e_layers": 1,
+    "d_ff": 128,
+    "dropout": 0.0,
+    "batch_size": 8,
+    "num_workers": 0,
+    "pin_memory": false,
+    "temperature": 10.0,
+    "point_merge": "mean",
+    "window_score_agg": "max",
+    "kg_dir": "F:\\pythonProject9\\main_scripts\\work_dirs\\wadi_a1_classic\\wadi_empty_kg",
+    "graph_edge_classes": "explicit,causal",
+    "graph_weight_mode": "confidence",
+    "graph_directed": false,
+    "semantic_stage_bonus": 0.15,
+    "semantic_family_bonus": 0.05,
+    "spatial_heads": 4,
+    "spatial_layers": 2,
+    "spatial_ff": 512,
+    "spatial_dropout": 0.0,
+    "interaction_mode": "cross_attn",
+    "interaction_heads": 0,
+    "interaction_dropout": 0.0,
+    "branch_fusion_mode": "gate",
+    "dynamic_prior_mix": 0.0,
+    "dynamic_gate_init": -2.0,
+    "dynamic_loss_weight": 0.0,
+    "temporal_loss_weight": 1.0,
+    "spatial_loss_weight": 1.0,
+    "rel_weight_physical": 1.0,
+    "rel_weight_control": 1.0,
+    "rel_weight_feedback": 1.0,
+    "rel_weight_causal": 1.0,
+    "rec_score_weight": 1.0,
+    "temporal_score_weight": 1.0,
+    "spatial_score_weight": 1.0,
+    "dynamic_score_weight": 0.0,
+    "score_norm": "zscore",
+    "score_norm_eps": 1e-06,
+    "score_calibration": "none",
+    "calibration_tail_quantile": 0.995,
+    "calibration_weight_floor": 0.25,
+    "calibration_weight_cap": 2.0,
+    "calibration_prior_rec": 0.5,
+    "calibration_prior_temporal": 0.5,
+    "calibration_prior_physical": 1.0,
+    "calibration_prior_control": 1.6,
+    "calibration_prior_feedback": 1.6,
+    "calibration_prior_causal": 0.0,
+    "skip_attribution": true,
+    "use_periodic_prior": false,
+    "periodic_mix": 0.3,
+    "periodic_period": 288,
+    "periodic_lengthscale": 1.0,
+    "threshold_method": "pot",
+    "anomaly_ratio": 0.5,
+    "threshold_scale": 1.0,
+    "kde_alpha": 0.04,
+    "iqr_multiplier": 1.5,
+    "mad_multiplier": 3.5,
+    "pot_quantile": 0.98,
+    "pot_min_exceedances": 30,
+    "min_consecutive_points": 3,
+    "max_gap_points": 0,
+    "val_ratio": 0.2,
+    "val_min_len": 512,
+    "val_tune_metric": "event_f1",
+    "val_tune_threshold_steps": 80,
+    "val_tune_q_low": 0.9,
+    "val_tune_q_high": 0.999,
+    "val_tune_min_consecutive_candidates": "1,2,3,4,5,6",
+    "val_tune_max_gap_candidates": "0,1,2",
+    "disable_val_tuning": false,
+    "use_phase_threshold": false,
+    "phase_period": 288,
+    "phase_offset": 0,
+    "phase_threshold_min_count": 16,
+    "phase_threshold_method": "pot",
+    "phase_threshold_scale": 1.0,
+    "anomaly_label_boost_enable": false,
+    "anomaly_label_boost_value": 0.1,
+    "anomaly_label_boost_scope": "test",
+    "eval_adjust": true,
+    "eval_causal_temporal_attention": false,
+    "eval_only": false,
+    "skip_plots": true,
+    "device": "cuda",
+    "seed": 42,
+    "work_dir": "F:\\pythonProject9\\main_scripts\\work_dirs\\all_baselines_paper\\paper\\wadi\\kgdiag",
+    "checkpoint_path": "",
+    "backbone": "stp_transformer_ad",
+    "score_mode": "mean_window"
+  },
+  "score_component_stats": {
+    "rec": {
+      "mean": 0.0007856479496695101,
+      "std": 0.0015021389117464423
+    },
+    "temporal": {
+      "mean": 149.6352996826172,
+      "std": 16.75888442993164
+    },
+    "spatial": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "dynamic": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "spatial_physical_flow": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "spatial_control_logic": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "spatial_feedback_signal": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "spatial_causal_lag": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "spatial_rel": {
+      "mean": 0.0,
+      "std": 1e-06
+    }
+  },
+  "relation_component_stats": {
+    "physical_flow": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "control_logic": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "feedback_signal": {
+      "mean": 0.0,
+      "std": 1e-06
+    },
+    "causal_lag": {
+      "mean": 0.0,
+      "std": 1e-06
+    }
+  },
+  "relation_point_summary": {
+    "per_relation": {
+      "physical_flow": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      },
+      "control_logic": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      },
+      "feedback_signal": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      },
+      "causal_lag": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      }
+    },
+    "dominant_by_abs_delta": "physical_flow",
+    "ranking_by_abs_delta": [
+      {
+        "relation": "physical_flow",
+        "abs_delta": 0.0
+      },
+      {
+        "relation": "control_logic",
+        "abs_delta": 0.0
+      },
+      {
+        "relation": "feedback_signal",
+        "abs_delta": 0.0
+      },
+      {
+        "relation": "causal_lag",
+        "abs_delta": 0.0
+      }
+    ]
+  },
+  "relation_window_summary": {
+    "per_relation": {
+      "physical_flow": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      },
+      "control_logic": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      },
+      "feedback_signal": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      },
+      "causal_lag": {
+        "mean_normal": 0.0,
+        "mean_anomaly": 0.0,
+        "delta": 0.0,
+        "abs_delta": 0.0,
+        "std": 0.0
+      }
+    },
+    "dominant_by_abs_delta": "physical_flow",
+    "ranking_by_abs_delta": [
+      {
+        "relation": "physical_flow",
+        "abs_delta": 0.0
+      },
+      {
+        "relation": "control_logic",
+        "abs_delta": 0.0
+      },
+      {
+        "relation": "feedback_signal",
+        "abs_delta": 0.0
+      },
+      {
+        "relation": "causal_lag",
+        "abs_delta": 0.0
+      }
+    ]
+  },
+  "shapes": {
+    "train_scaled": [
+      24000,
+      92
+    ],
+    "val_scaled": [
+      6000,
+      92
+    ],
+    "test_scaled": [
+      27014,
+      92
+    ],
+    "train_windows": 23937,
+    "val_windows": 5937,
+    "test_windows": 26951
+  }
+}

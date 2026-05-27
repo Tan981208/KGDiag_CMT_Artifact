@@ -1,0 +1,111 @@
+edge_id,src_id,dst_id,relation_type,edge_class,lag,weight,confidence,source,is_static,description
+edge::p1_state::belongs_to::p1,signal::p1_state,stage::p1,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P1_STATE belongs to P1.
+edge::lit_101::belongs_to::p1,signal::lit_101,stage::p1,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,LIT 101 belongs to P1.
+edge::fit_101::belongs_to::p1,signal::fit_101,stage::p1,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,FIT 101 belongs to P1.
+edge::mv_101::belongs_to::p1,signal::mv_101,stage::p1,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,MV 101 belongs to P1.
+edge::p101_status::belongs_to::p1,signal::p101_status,stage::p1,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P101 Status belongs to P1.
+edge::p2_state::belongs_to::p2,signal::p2_state,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P2_STATE belongs to P2.
+edge::fit_201::belongs_to::p2,signal::fit_201,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,FIT 201 belongs to P2.
+edge::ait_201::belongs_to::p2,signal::ait_201,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,AIT 201 belongs to P2.
+edge::ait_202::belongs_to::p2,signal::ait_202,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,AIT 202 belongs to P2.
+edge::ait_203::belongs_to::p2,signal::ait_203,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,AIT 203 belongs to P2.
+edge::mv_201::belongs_to::p2,signal::mv_201,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,MV 201 belongs to P2.
+edge::p201_status::belongs_to::p2,signal::p201_status,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P201 Status belongs to P2.
+edge::p202_status::belongs_to::p2,signal::p202_status,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P202 Status belongs to P2.
+edge::p203_status::belongs_to::p2,signal::p203_status,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P203 Status belongs to P2.
+edge::p204_status::belongs_to::p2,signal::p204_status,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P204 Status belongs to P2.
+edge::p205_status::belongs_to::p2,signal::p205_status,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P205 Status belongs to P2.
+edge::p206_status::belongs_to::p2,signal::p206_status,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P206 Status belongs to P2.
+edge::p207_status::belongs_to::p2,signal::p207_status,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P207 Status belongs to P2.
+edge::p208_status::belongs_to::p2,signal::p208_status,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P208 Status belongs to P2.
+edge::lsll_203::belongs_to::p2,signal::lsll_203,stage::p2,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,LSLL 203 belongs to P2.
+edge::p3_state::belongs_to::p3,signal::p3_state,stage::p3,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P3_STATE belongs to P3.
+edge::ait_301::belongs_to::p3,signal::ait_301,stage::p3,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,AIT 301 belongs to P3.
+edge::ait_302::belongs_to::p3,signal::ait_302,stage::p3,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,AIT 302 belongs to P3.
+edge::ait_303::belongs_to::p3,signal::ait_303,stage::p3,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,AIT 303 belongs to P3.
+edge::lit_301::belongs_to::p3,signal::lit_301,stage::p3,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,LIT 301 belongs to P3.
+edge::fit_301::belongs_to::p3,signal::fit_301,stage::p3,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,FIT 301 belongs to P3.
+edge::dpit_301::belongs_to::p3,signal::dpit_301,stage::p3,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,DPIT 301 belongs to P3.
+edge::mv_302::belongs_to::p3,signal::mv_302,stage::p3,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,MV 302 belongs to P3.
+edge::mv_304::belongs_to::p3,signal::mv_304,stage::p3,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,MV 304 belongs to P3.
+edge::p301_status::belongs_to::p3,signal::p301_status,stage::p3,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P301 Status belongs to P3.
+edge::p4_state::belongs_to::p4,signal::p4_state,stage::p4,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P4_STATE belongs to P4.
+edge::lit_401::belongs_to::p4,signal::lit_401,stage::p4,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,LIT 401 belongs to P4.
+edge::fit_401::belongs_to::p4,signal::fit_401,stage::p4,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,FIT 401 belongs to P4.
+edge::ait_402::belongs_to::p4,signal::ait_402,stage::p4,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,AIT 402 belongs to P4.
+edge::p401_status::belongs_to::p4,signal::p401_status,stage::p4,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P401 Status belongs to P4.
+edge::p403_status::belongs_to::p4,signal::p403_status,stage::p4,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P403 Status belongs to P4.
+edge::uv401::belongs_to::p4,signal::uv401,stage::p4,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,UV401 belongs to P4.
+edge::p5_state::belongs_to::p5,signal::p5_state,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P5_STATE belongs to P5.
+edge::fit_501::belongs_to::p5,signal::fit_501,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,FIT 501 belongs to P5.
+edge::fit_502::belongs_to::p5,signal::fit_502,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,FIT 502 belongs to P5.
+edge::fit_503::belongs_to::p5,signal::fit_503,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,FIT 503 belongs to P5.
+edge::fit_504::belongs_to::p5,signal::fit_504,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,FIT 504 belongs to P5.
+edge::ait_501::belongs_to::p5,signal::ait_501,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,AIT 501 belongs to P5.
+edge::ait_502::belongs_to::p5,signal::ait_502,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,AIT 502 belongs to P5.
+edge::ait_503::belongs_to::p5,signal::ait_503,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,AIT 503 belongs to P5.
+edge::ait_504::belongs_to::p5,signal::ait_504,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,AIT 504 belongs to P5.
+edge::pit_501::belongs_to::p5,signal::pit_501,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,PIT 501 belongs to P5.
+edge::pit_502::belongs_to::p5,signal::pit_502,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,PIT 502 belongs to P5.
+edge::pit_503::belongs_to::p5,signal::pit_503,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,PIT 503 belongs to P5.
+edge::p501_status::belongs_to::p5,signal::p501_status,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P501 Status belongs to P5.
+edge::p501_speed::belongs_to::p5,signal::p501_speed,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P501 Speed belongs to P5.
+edge::mv_501::belongs_to::p5,signal::mv_501,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,MV 501 belongs to P5.
+edge::mv_502::belongs_to::p5,signal::mv_502,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,MV 502 belongs to P5.
+edge::mv_503::belongs_to::p5,signal::mv_503,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,MV 503 belongs to P5.
+edge::mv_504::belongs_to::p5,signal::mv_504,stage::p5,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,MV 504 belongs to P5.
+edge::p6_state::belongs_to::p6,signal::p6_state,stage::p6,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P6_STATE belongs to P6.
+edge::lit_601::belongs_to::p6,signal::lit_601,stage::p6,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,LIT 601 belongs to P6.
+edge::lit_602::belongs_to::p6,signal::lit_602,stage::p6,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,LIT 602 belongs to P6.
+edge::fit_601::belongs_to::p6,signal::fit_601,stage::p6,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,FIT 601 belongs to P6.
+edge::fit_602::belongs_to::p6,signal::fit_602,stage::p6,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,FIT 602 belongs to P6.
+edge::p601_status::belongs_to::p6,signal::p601_status,stage::p6,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,P601 Status belongs to P6.
+edge::lsh_601::belongs_to::p6,signal::lsh_601,stage::p6,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,LSH 601 belongs to P6.
+edge::lsl_601::belongs_to::p6,signal::lsl_601,stage::p6,belongs_to_stage,explicit,0,1.0,1.0,engineering_prior,True,LSL 601 belongs to P6.
+edge::stage::p1::p2,stage::p1,stage::p2,stage_sequence,explicit,0,1.0,1.0,engineering_prior,True,Nominal process order from P1 to P2.
+edge::stage::p2::p3,stage::p2,stage::p3,stage_sequence,explicit,0,1.0,1.0,engineering_prior,True,Nominal process order from P2 to P3.
+edge::stage::p3::p4,stage::p3,stage::p4,stage_sequence,explicit,0,1.0,1.0,engineering_prior,True,Nominal process order from P3 to P4.
+edge::stage::p4::p5,stage::p4,stage::p5,stage_sequence,explicit,0,1.0,1.0,engineering_prior,True,Nominal process order from P4 to P5.
+edge::stage::p5::p6,stage::p5,stage::p6,stage_sequence,explicit,0,1.0,1.0,engineering_prior,True,Nominal process order from P5 to P6.
+edge::mv_101::physical_flow::fit_101,signal::mv_101,signal::fit_101,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,The inlet valve opening governs stage-1 inflow.
+edge::fit_101::physical_flow::lit_101,signal::fit_101,signal::lit_101,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Inlet flow influences stage-1 tank level.
+edge::lit_101::feedback_signal::p1_state,signal::lit_101,signal::p1_state,feedback_signal,explicit,0,1.0,0.9,engineering_prior,True,Stage-1 level contributes to stage control state.
+edge::p1_state::control_logic::p101_status,signal::p1_state,signal::p101_status,control_logic,explicit,0,1.0,0.9,engineering_prior,True,Stage state governs pump status in stage 1.
+edge::p101_status::physical_flow::fit_201,signal::p101_status,signal::fit_201,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Pump status drives transfer into stage 2.
+edge::fit_201::physical_flow::ait_201,signal::fit_201,signal::ait_201,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Influent quality analyzer depends on stage-2 inflow.
+edge::fit_201::physical_flow::ait_202,signal::fit_201,signal::ait_202,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Influent quality analyzer depends on stage-2 inflow.
+edge::fit_201::physical_flow::ait_203,signal::fit_201,signal::ait_203,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Influent quality analyzer depends on stage-2 inflow.
+edge::p203_status::control_logic::fit_201,signal::p203_status,signal::fit_201,control_logic,explicit,0,1.0,0.9,engineering_prior,True,Pump status modulates stage-2 flow delivery.
+edge::p205_status::control_logic::fit_201,signal::p205_status,signal::fit_201,control_logic,explicit,0,1.0,0.9,engineering_prior,True,Pump status modulates stage-2 flow delivery.
+edge::fit_201::physical_flow::fit_301,signal::fit_201,signal::fit_301,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-2 outflow feeds stage 3.
+edge::fit_301::physical_flow::dpit_301,signal::fit_301,signal::dpit_301,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Filter flow affects differential pressure.
+edge::fit_301::physical_flow::lit_301,signal::fit_301,signal::lit_301,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-3 inflow contributes to tank level.
+edge::fit_301::physical_flow::ait_301,signal::fit_301,signal::ait_301,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Analyzer is driven by stage-3 process flow.
+edge::fit_301::physical_flow::ait_302,signal::fit_301,signal::ait_302,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Analyzer is driven by stage-3 process flow.
+edge::fit_301::physical_flow::ait_303,signal::fit_301,signal::ait_303,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Analyzer is driven by stage-3 process flow.
+edge::lit_301::feedback_signal::p3_state,signal::lit_301,signal::p3_state,feedback_signal,explicit,0,1.0,0.9,engineering_prior,True,Stage-3 level feeds the stage controller state.
+edge::p3_state::control_logic::p301_status,signal::p3_state,signal::p301_status,control_logic,explicit,0,1.0,0.9,engineering_prior,True,Stage controller state governs pump status.
+edge::p301_status::control_logic::fit_301,signal::p301_status,signal::fit_301,control_logic,explicit,0,1.0,0.9,engineering_prior,True,Pump status affects stage-3 transport flow.
+edge::mv_302::control_logic::fit_301,signal::mv_302,signal::fit_301,control_logic,explicit,0,1.0,0.9,engineering_prior,True,Valve state affects stage-3 transport flow.
+edge::mv_304::control_logic::fit_301,signal::mv_304,signal::fit_301,control_logic,explicit,0,1.0,0.9,engineering_prior,True,Valve state affects stage-3 transport flow.
+edge::ait_301::physical_flow::ait_402,signal::ait_301,signal::ait_402,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-3 chemistry propagates into stage 4.
+edge::fit_301::physical_flow::fit_401,signal::fit_301,signal::fit_401,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-3 outflow feeds stage 4.
+edge::lit_301::physical_flow::lit_401,signal::lit_301,signal::lit_401,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Hydraulic state propagates from stage 3 to 4.
+edge::fit_401::physical_flow::fit_501,signal::fit_401,signal::fit_501,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-4 outflow feeds stage 5.
+edge::fit_401::feedback_signal::uv401,signal::fit_401,signal::uv401,feedback_signal,explicit,0,1.0,0.9,engineering_prior,True,Stage-4 flow measurement is used by the UV de-chlorination interlock.
+edge::fit_401::physical_flow::fit_502,signal::fit_401,signal::fit_502,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-4 outflow feeds stage 5.
+edge::fit_401::physical_flow::fit_503,signal::fit_401,signal::fit_503,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-4 outflow feeds stage 5.
+edge::fit_401::physical_flow::fit_504,signal::fit_401,signal::fit_504,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-4 outflow feeds stage 5.
+edge::fit_401::physical_flow::pit_501,signal::fit_401,signal::pit_501,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Flow conditions affect downstream pressure.
+edge::fit_401::physical_flow::pit_502,signal::fit_401,signal::pit_502,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Flow conditions affect downstream pressure.
+edge::fit_401::physical_flow::pit_503,signal::fit_401,signal::pit_503,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Flow conditions affect downstream pressure.
+edge::fit_401::physical_flow::ait_501,signal::fit_401,signal::ait_501,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-5 quality analyzers depend on incoming flow.
+edge::fit_401::physical_flow::ait_502,signal::fit_401,signal::ait_502,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-5 quality analyzers depend on incoming flow.
+edge::fit_401::physical_flow::ait_503,signal::fit_401,signal::ait_503,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-5 quality analyzers depend on incoming flow.
+edge::fit_401::physical_flow::ait_504,signal::fit_401,signal::ait_504,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-5 quality analyzers depend on incoming flow.
+edge::fit_503::physical_flow::fit_601,signal::fit_503,signal::fit_601,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-5 branch flow contributes to stage 6 output.
+edge::fit_504::physical_flow::fit_601,signal::fit_504,signal::fit_601,physical_flow,explicit,0,1.0,0.9,engineering_prior,True,Stage-5 branch flow contributes to stage 6 output.
+edge::mv_501::control_logic::fit_501,signal::mv_501,signal::fit_501,control_logic,explicit,0,1.0,0.9,engineering_prior,True,RO valve state controls the stage-5 flow path.
+edge::mv_501::control_logic::fit_502,signal::mv_501,signal::fit_502,control_logic,explicit,0,1.0,0.9,engineering_prior,True,RO valve state controls the stage-5 branch flow.
+edge::p601_status::control_logic::fit_601,signal::p601_status,signal::fit_601,control_logic,explicit,0,1.0,0.9,engineering_prior,True,Stage-6 pump status controls final outlet flow.
+edge::pit_503::feedback_signal::fit_601,signal::pit_503,signal::fit_601,feedback_signal,explicit,0,1.0,0.9,engineering_prior,True,Outlet pressure contributes to final flow behavior.

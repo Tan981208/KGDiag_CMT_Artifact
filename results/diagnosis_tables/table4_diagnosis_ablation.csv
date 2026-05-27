@@ -1,0 +1,3 @@
+variant,description,hit@1,hit@3,hit@5,hit@10,mrr,neighbor_hit@3,stage_hit@3,ndcg@3
+local_zscore,Rank root causes by event-level feature deviation only.,0.0,0.0909090909090909,0.2727272727272727,0.3636363636363636,0.1134135348967884,0.3636363636363636,,
+kg_diffusion_relation_prior,Diffuse event evidence over KG and apply relation-aware node priors.,0.0,0.2727272727272727,0.3636363636363636,0.5454545454545454,0.1809083964164178,0.3636363636363636,0.3636363636363636,0.1412249260379608
